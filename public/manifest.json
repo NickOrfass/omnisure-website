@@ -1,0 +1,12 @@
+{
+  "name": "Omnisure I.K.E.",
+  "short_name": "Omnisure",
+  "lang": "el",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#13395E",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 213 30% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 30% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 30% 16%;
+    --primary: 213 63% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 17% 95%;
+    --secondary-foreground: 213 30% 16%;
+    --muted: 210 17% 95%;
+    --muted-foreground: 214 9% 49%;
+    --accent: 38 80% 50%;
+    --accent-foreground: 213 63% 22%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 14% 90%;
+    --input: 210 14% 90%;
+    --ring: 38 80% 50%;
+    --radius: 0.75rem;
+
+    /* Brand palette (used as text-navy, bg-gold, etc.) */
+    --navy: 213 63% 22%;
+    --navy-light: 210 17% 95%;
+    --navy-dark: 213 70% 13%;
+    --gold: 38 80% 50%;
+    --gold-light: 38 70% 92%;
+    --gold-dark: 36 75% 40%;
+    --steel: 214 9% 49%;
+    --ink: 213 30% 16%;
+    --canvas: 40 20% 98%;
+    --font-heading: "DM Serif Display", ui-serif, Georgia, serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-logo: "Playfair Display", ui-serif, Georgia, serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .gold-thread {
+    background: linear-gradient(90deg, transparent, #D79829, transparent);
+  }
+  .shadow-soft {
+    box-shadow: 0 20px 40px rgba(19, 57, 94, 0.06);
+  }
+  .shadow-soft-lg {
+    box-shadow: 0 30px 60px rgba(19, 57, 94, 0.10);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out both; }
+.animate-draw-line { transform-origin: left; animation: draw-line 0.8s ease-out both; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 32s linear infinite; }
+/* Κυκλικοί παλμοί: καθαρό CSS, με αρνητικό delay ώστε να ξεκινούν ήδη σε εξέλιξη και να μην «πεταχτούν» στην αρχή. */
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(var(--ring-scale, 1.7)); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 3s ease-out infinite; will-change: transform, opacity; }
+
+/* Καρδιές που ανεβαίνουν αργά (σελίδα ασφάλειας ζωής). Αρνητικό delay: ξεκινούν ήδη σε εξέλιξη. */
+@keyframes rise-heart {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-110px) scale(1); opacity: 0; }
+}
+.rise-heart { animation: rise-heart 5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .rise-heart { animation: none; opacity: 0; } }

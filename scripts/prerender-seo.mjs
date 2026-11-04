@@ -1,0 +1,54 @@
+// Writes a static dist/<route>/index.html for every SEO route, with that route's
+// title, description, canonical and social tags already in the HTML. Crawlers that
+// don't run JavaScript (social previews, many AI bots) then see the right metadata.
+// The React app still mounts on top of the same HTML at runtime.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { SEO_KEYWORDS, SEO_ROUTES, SITE_URL } from "../src/lib/seo.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const distDir = path.join(root, "dist");
+const template = readFileSync(path.join(distDir, "index.html"), "utf8");
+
+const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function applyMeta(html, route, meta) {
+  const url = `${SITE_URL}${route}`;
+  const t = escapeAttr(meta.title);
+  const d = escapeAttr(meta.description);
+  const replacements = [
+    [/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`],
+    [/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${d}" />`],
+    [/<meta name="keywords" content="[^"]*" \/>/, `<meta name="keywords" content="${escapeAttr(SEO_KEYWORDS)}" />`],
+    [/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`],
+    [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`],
+    [/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${t}" />`],
+    [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`],
+    [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${t}" />`],
+    [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${d}" />`],
+  ];
+  let out = html;
+  if (meta.jsonLd) out = out.replace("</head>", `<script type=\"application/ld+json\">${JSON.stringify(meta.jsonLd)}</script></head>`);
+  for (const [pattern, replacement] of replacements) {
+    if (!pattern.test(out)) throw new Error(`prerender: pattern not found for ${route}: ${pattern}`);
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
+for (const [route, meta] of Object.entries(SEO_ROUTES)) {
+  if (route === "/") {
+    writeFileSync(path.join(distDir, "index.html"), applyMeta(template, route, meta));
+    continue;
+  }
+  const dir = path.join(distDir, route.slice(1));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, "index.html"), applyMeta(template, route, meta));
+}
+
+const written = Object.keys(SEO_ROUTES).length;
+console.log(`prerender-seo: wrote ${written} route pages to dist/`);
+if (!existsSync(path.join(distDir, "sitemap.xml"))) {
+  console.warn("prerender-seo: dist/sitemap.xml missing; check public/ was copied");
+}
