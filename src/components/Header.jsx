@@ -13,6 +13,8 @@ const CONTACT_ITEMS = [
   { icon: Clock, label: "Ώρες λειτουργίας", value: CONTACT.hours },
 ];
 
+// Έξω από το component, ώστε να επιβιώνει αν το Header ξαναστηθεί κατά την αλλαγή σελίδας.
+const menuHold = { until: 0 };
 const TOP_BAR_HEIGHT = 96; // px, matches the top info bar's lg:h-24
 
 export default function Header() {
@@ -21,6 +23,10 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null); // path of the desktop mega/dropdown currently hovered
   const [mobileOpenMenu, setMobileOpenMenu] = useState(null); // path of the mobile submenu currently expanded
   const location = useLocation();
+  // Μετά από κλικ σε στοιχείο του μενού, δεν ξανανοίγει για λίγο (αλλιώς ο δείκτης που μένει πάνω του το ανοίγει ξανά μόλις αλλάξει η σελίδα).
+  const enterMenu = (path) => { if (Date.now() > menuHold.until) setOpenMenu(path); };
+  const leaveMenu = () => { setOpenMenu(null); };
+  const pickItem = () => { menuHold.until = Date.now() + 700; setOpenMenu(null); };
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);
@@ -76,20 +82,20 @@ export default function Header() {
           <nav className="flex items-center gap-1">
             {NAV_LINKS.map((link) =>
               link.mega ? (
-                <div key={link.path} className="relative" onMouseEnter={() => setOpenMenu(link.path)} onMouseLeave={() => setOpenMenu(null)}>
+                <div key={link.path} className="relative" onMouseEnter={() => enterMenu(link.path)} onMouseLeave={leaveMenu}>
                   <Link to={link.path} className={cn("flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors", navLinkText)}>
                     {link.label}
                     <ChevronDown className={cn("h-4 w-4 transition-transform", openMenu === link.path && "rotate-180")} />
                   </Link>
                   <AnimatePresence>
                     {openMenu === link.path && (
-                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-3">
+                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }} className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-3">
                         <div className="grid grid-cols-2 gap-6 rounded-2xl border border-border bg-white p-6 shadow-soft-lg">
                           <div>
                             <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-gold">{upperNoTones("Ασφάλιση Ιδιωτών")}</p>
                             <ul className="space-y-1">
                               {PERSONAL_INSURANCE.map((item) => (
-                                <li key={item.slug}><Link to={insurancePath(item.slug, "/individual-insurance")} className="block rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.title}</Link></li>
+                                <li key={item.slug}><Link to={insurancePath(item.slug, "/individual-insurance")} onClick={pickItem} className="block rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.title}</Link></li>
                               ))}
                             </ul>
                           </div>
@@ -97,7 +103,7 @@ export default function Header() {
                             <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-gold">{upperNoTones("Ασφάλιση Επιχειρήσεων")}</p>
                             <ul className="space-y-1">
                               {BUSINESS_INSURANCE.map((item) => (
-                                <li key={item.slug}><Link to="/business-insurance" className="block rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.title}</Link></li>
+                                <li key={item.slug}><Link to={insurancePath(item.slug, "/business-insurance")} onClick={pickItem} className="block rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.title}</Link></li>
                               ))}
                             </ul>
                           </div>
@@ -107,17 +113,17 @@ export default function Header() {
                   </AnimatePresence>
                 </div>
               ) : link.dropdown ? (
-                <div key={link.path} className="relative" onMouseEnter={() => setOpenMenu(link.path)} onMouseLeave={() => setOpenMenu(null)}>
+                <div key={link.path} className="relative" onMouseEnter={() => enterMenu(link.path)} onMouseLeave={leaveMenu}>
                   <Link to={link.path} className={cn("flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition-colors", link.dropdown.some((d) => d.path === location.pathname) ? navLinkActive : navLinkText)}>
                     {link.label}
                     <ChevronDown className={cn("h-4 w-4 transition-transform", openMenu === link.path && "rotate-180")} />
                   </Link>
                   <AnimatePresence>
                     {openMenu === link.path && (
-                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute left-0 top-full w-56 pt-3">
+                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }} className="absolute left-0 top-full w-56 pt-3">
                         <div className="rounded-2xl border border-border bg-white p-2 shadow-soft-lg">
                           {link.dropdown.map((item) => (
-                            <Link key={item.path} to={item.path} className="block rounded-md px-3 py-2.5 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.label}</Link>
+                            <Link key={item.path} to={item.path} onClick={pickItem} className="block rounded-md px-3 py-2.5 text-sm text-ink transition-colors hover:bg-navy-light hover:text-navy">{item.label}</Link>
                           ))}
                         </div>
                       </motion.div>

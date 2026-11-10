@@ -86,21 +86,15 @@ export default function CarScene({ className = "" }) {
         <ellipse cx="320" cy="256" rx="190" ry="9" fill="#000" fillOpacity="0.25" />
         <path d="M120 222 V196 Q120 182 136 179 L196 170 L240 134 Q248 128 260 128 H388 Q400 128 409 136 L458 176 L506 184 Q526 188 526 206 V222 Z" fill="#ffffff" />
         <path d="M122 205 H524" stroke="#E8A020" strokeWidth="5" />
-        <path d="M252 140 H338 V176 H212 Z" fill="#14305f" opacity="0.92" />
-        <path d="M350 140 H392 Q398 140 403 144 L436 176 H350 Z" fill="#14305f" opacity="0.92" />
-        <rect x="338" y="140" width="12" height="36" fill="#ffffff" />
+        <path d="M252 140 H312 V176 H214 Z" fill="#14305f" opacity="0.92" />
+        <path d="M336 140 H392 Q398 140 403 144 L438 176 H336 Z" fill="#14305f" opacity="0.92" />
+        <rect x="312" y="140" width="24" height="36" fill="#ffffff" />
         <rect x="506" y="190" width="20" height="10" rx="4" fill="#E8A020" />
         <rect x="120" y="190" width="14" height="10" rx="4" fill="#E04848" />
         <Wheel cx={200} cy={222} spin={drive} />
         <Wheel cx={448} cy={222} spin={drive} />
       </motion.g>
 
-      {/* floating protection badge */}
-      <motion.g animate={live ? { y: [0, -8, 0] } : undefined} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}>
-        <path d="M330 22 L372 36 V68 Q372 94 330 112 Q288 94 288 68 V36 Z" fill="#E8A020" />
-        <motion.path d="M311 66 L325 80 L351 52" fill="none" stroke="#0b1a33" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 0.6 }} />
-      </motion.g>
       </motion.g>
     </svg>
   );

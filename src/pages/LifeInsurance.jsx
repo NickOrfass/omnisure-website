@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import OfferSection from "@/components/insurance/OfferSection";
 import { motion } from "framer-motion";
-import { ArrowRight, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import JsonLd from "@/components/JsonLd";
@@ -13,12 +14,10 @@ import AddonSwitches from "@/components/life-insurance/AddonSwitches";
 import ScenarioToggle from "@/components/life-insurance/ScenarioToggle";
 import OfferCompare from "@/components/life-insurance/OfferCompare";
 import ChatDemo from "@/components/life-insurance/ChatDemo";
-import StepsTimeline from "@/components/life-insurance/StepsTimeline";
 import { LIFE as c } from "@/lib/insurance/life";
-import { INSURANCE_DISCLAIMER, buildJsonLd } from "@/lib/insurance";
+import { buildJsonLd } from "@/lib/insurance";
 
 const JSON_LD = buildJsonLd(c);
-const cta = "group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-navy transition-all hover:-translate-y-0.5 hover:bg-gold-dark";
 const link = "font-semibold text-navy underline decoration-gold underline-offset-4";
 
 function Head({ label, h2, sub, center = false }) {
@@ -121,15 +120,6 @@ export default function LifeInsurance() {
         </div>
       </section>
 
-      {/* Βήματα */}
-      <section className="bg-canvas py-14 lg:py-20">
-        <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-          <Head center label={c.steps.label} h2={c.steps.h2} sub={c.steps.sub} />
-          <StepsTimeline items={c.steps.items} />
-          <Reveal delay={0.1}><p className="mx-auto mt-10 max-w-3xl text-center text-sm text-steel">{c.steps.note}</p></Reveal>
-        </div>
-      </section>
-
       {/* Δικαιούχοι */}
       <section className="bg-white py-14 lg:py-16">
         <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-5 lg:grid-cols-2 lg:gap-14 lg:px-8">
@@ -165,15 +155,8 @@ export default function LifeInsurance() {
         </div>
       </section>
 
-      {/* Τελικό CTA */}
-      <section className="bg-white py-14 lg:py-20">
-        <Reveal className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <h2 className="text-3xl text-navy sm:text-4xl">{c.cta.h2}</h2>
-          <p className="mt-4 text-steel">{c.cta.p}</p>
-          <Link to="/contact" className={`${cta} mt-8`}>Ζητήστε προσφορά <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-          <p className="mx-auto mt-8 max-w-2xl text-xs text-steel/80">{INSURANCE_DISCLAIMER}</p>
-        </Reveal>
-      </section>
+            {/* Τελικό CTA */}
+      <OfferSection steps={c.steps} cta={c.cta} note={c.steps.note} bg="bg-canvas" />
     </>
   );
 }

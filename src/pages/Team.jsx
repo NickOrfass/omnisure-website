@@ -25,11 +25,11 @@ const rise = (delay = 0) => ({
   transition: { duration: 0.7, delay, ease: EASE },
 });
 
-function PhotoFrame({ src, alt, ratio = "aspect-[4/5]", flip = false }) {
+function PhotoFrame({ src, alt, ratio = "aspect-[4/5]", flip = false, fill = false }) {
   return (
-    <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+    <div className={cn("relative mx-auto w-full max-w-sm lg:max-w-none", fill && "lg:h-full")}>
       <motion.div aria-hidden initial={{ x: 0, y: 0 }} whileInView={{ x: flip ? -12 : 12, y: 12 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }} className="absolute inset-0 rounded-[28px] border-2 border-gold/60" />
-      <div className={cn("relative overflow-hidden rounded-[28px] bg-white shadow-soft-lg", ratio)}>
+      <div className={cn("relative overflow-hidden rounded-[28px] bg-white shadow-soft-lg", ratio, fill && "lg:aspect-auto lg:h-full")}>
         <motion.img initial={{ scale: 1.08 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: EASE }} src={src} alt={alt} className="h-full w-full object-cover" />
       </div>
     </div>
@@ -71,13 +71,13 @@ export default function Team() {
       <PageHero label="Η Ομάδα Μας" title="Εξειδικευμένοι σύμβουλοι, στο πλευρό σας." subtitle="Πίσω από κάθε ασφαλιστήριο βρίσκεται μια ομάδα ανθρώπων που γνωρίζει προσωπικά κάθε πελάτη και τον καθοδηγεί με ειλικρίνεια, σε κάθε βήμα." />
 
       <section className="bg-canvas py-14 lg:py-24">
-        <div className="mx-auto grid max-w-[1160px] items-center gap-12 px-5 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-16 lg:px-8">
-          <PhotoFrame src={member.photo} alt={`${member.name}, ${member.role}`} ratio="aspect-[3/4]" />
+        <div className="mx-auto grid max-w-[1160px] items-stretch gap-12 px-5 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-16 lg:px-8">
+          <PhotoFrame src={member.photo} alt={`${member.name}, ${member.role}`} ratio="aspect-[3/4]" fill />
           <div>
             <motion.div {...rise()}><SectionLabel>Ασφαλιστικός Πράκτορας</SectionLabel></motion.div>
             <motion.h2 {...rise(0.05)} className="mt-5 text-3xl text-navy sm:text-4xl lg:text-5xl">{member.name}</motion.h2>
             <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2, ease: EASE }} style={{ originX: 0 }} className="mt-5 h-px w-16 bg-gold" />
-            {member.greeting && <motion.p {...rise(0.1)} className="mt-6 font-heading text-2xl text-navy">{member.greeting}</motion.p>}
+            {member.greeting && <motion.p {...rise(0.1)} className="mt-6 max-w-[38rem] font-heading text-2xl leading-snug text-navy sm:text-[1.7rem]">{member.greeting}</motion.p>}
             <div className="mt-3 max-w-[38rem] space-y-4 text-[0.97rem] leading-[1.75] text-ink/80">
               {member.bio.map((p, i) => <motion.p key={i} {...rise(0.12 + i * 0.07)}>{p}</motion.p>)}
             </div>

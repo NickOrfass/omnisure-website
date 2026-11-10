@@ -6,14 +6,19 @@
   <url><loc>https://omnisure.gr/individual-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/travel-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/life-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omnisure.gr/personal-accident-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omnisure.gr/boat-insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/business-property-insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/professional-liability</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/general-liability</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/employer-liability</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/cyber-insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/corporate-health-insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omnisure.gr/commercial-vehicle-insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://omnisure.gr/health-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/home-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/car-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/business-insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omnisure.gr/claims-support</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://omnisure.gr/partners</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://omnisure.gr/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://omnisure.gr/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://omnisure.gr/cookie-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://omnisure.gr/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

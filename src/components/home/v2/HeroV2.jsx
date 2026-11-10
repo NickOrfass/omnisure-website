@@ -53,7 +53,7 @@ export default function HeroV2({ audience, setAudience }) {
         <AnimatePresence initial={false}>
           <motion.div key={audience} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0">
             <motion.div initial={{ scale: reduce ? 1 : 1.14 }} animate={{ scale: 1 }} transition={{ duration: 16, ease: "easeOut" }} className="h-full w-full">
-              <Image src={current.photo} alt={current.photoAlt} className="h-full w-full" fittingType="fill" />
+              <Image src={current.photo} alt={current.photoAlt} className={cn("h-full w-full", current.photoPos)} fittingType="fill" />
             </motion.div>
           </motion.div>
         </AnimatePresence>
@@ -99,14 +99,14 @@ export default function HeroV2({ audience, setAudience }) {
             <motion.div key={audience} initial="hide" animate="show" exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }} variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.9 } } }} className="mt-9 flex flex-wrap gap-2.5">
               {current.choices.map((c) => (
                 <motion.div key={c} variants={{ hide: { opacity: 0, y: 14, scale: 0.94 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } } }}>
-                  <Link to={{ Αυτοκίνητο: "/car-insurance", Σπίτι: "/home-insurance", Υγεία: "/health-insurance", Ζωή: "/life-insurance", Ταξίδι: "/travel-insurance" }[c] ?? "/contact"} className="block rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">{c}</Link>
+                  <Link to={{ Αυτοκίνητο: "/car-insurance", Σπίτι: "/home-insurance", Υγεία: "/health-insurance", Ζωή: "/life-insurance", Ταξίδι: "/travel-insurance", Ατύχημα: "/personal-accident-insurance", Σκάφος: "/boat-insurance", "Ακίνητη Περιουσία": "/business-property-insurance", "Επαγγελματική Ευθύνη": "/professional-liability", "Αστική Ευθύνη": "/general-liability", "Ευθύνη Εργοδότη": "/employer-liability", Cyber: "/cyber-insurance", "Εταιρική Υγεία": "/corporate-health-insurance", "Επαγγελματικό Όχημα": "/commercial-vehicle-insurance" }[c] ?? "/contact"} className="block rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">{c}</Link>
                 </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.4, ease: EASE }} className="relative mt-11 inline-block">
-            {!reduce && <motion.span aria-hidden="true" animate={{ scale: [1, 1.18], opacity: [0.5, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} className="absolute inset-0 rounded-full bg-gold" />}
+            {!reduce && <motion.span aria-hidden="true" initial={{ scale: 1, opacity: 0 }} animate={{ scale: [1, 1.12, 1.22], opacity: [0, 0.35, 0] }} transition={{ duration: 2.6, times: [0, 0.25, 1], repeat: Infinity, ease: "easeOut", delay: 2.4, repeatDelay: 0.4 }} className="pointer-events-none absolute inset-0 rounded-full bg-gold" />}
             <Link to="/contact" className="group relative inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 font-semibold text-navy shadow-soft transition-all hover:-translate-y-0.5 hover:bg-gold-dark">
               Ζητήστε Προσφορά
               <motion.span animate={reduce ? undefined : { x: [0, 5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}><ArrowRight className="h-5 w-5" /></motion.span>

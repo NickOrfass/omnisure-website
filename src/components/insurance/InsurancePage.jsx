@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OfferSection from "@/components/insurance/OfferSection";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Info } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -11,10 +12,9 @@ import CoverageExplorer from "./CoverageExplorer";
 import CoverFinder from "./CoverFinder";
 import ProfileTabs from "./ProfileTabs";
 import PhotoSlot from "./PhotoSlot";
-import PolicyCardScene from "./PolicyCardScene";
 import ClaimFlowScene from "./ClaimFlowScene";
 import { iconFor } from "./icons";
-import { INSURANCE_DISCLAIMER, buildJsonLd } from "@/lib/insurance";
+import { buildJsonLd } from "@/lib/insurance";
 
 const SCENES = { car: CarScene, house: HouseScene };
 const cta = "group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-navy transition-all hover:-translate-y-0.5 hover:bg-gold-dark";
@@ -141,33 +141,6 @@ export default function InsurancePage({ config: c }) {
         </div>
       </section>
 
-      {/* Steps */}
-      <section className={`py-14 lg:py-20 ${c.profiles ? "bg-white" : "bg-canvas"}`}>
-        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 lg:grid-cols-12 lg:gap-14 lg:px-8">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <SectionLabel>{c.steps.label}</SectionLabel>
-              <h2 className="mt-5 text-3xl text-navy sm:text-4xl">{c.steps.h2}</h2>
-            </Reveal>
-            <ol className="relative mt-10 space-y-8">
-              {c.steps.items.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.12}>
-                  <li className="relative flex gap-5">
-                    {i < c.steps.items.length - 1 && <motion.span aria-hidden="true" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, delay: 0.3 + i * 0.25, ease: "easeOut" }} style={{ originY: 0 }} className="absolute -bottom-8 left-5 top-10 w-px bg-gold/50" />}
-                    <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-heading text-lg text-gold">{i + 1}</span>
-                    <div><h3 className="text-xl text-navy">{s.title}</h3><p className="mt-1 text-steel">{s.text}</p></div>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
-            <Reveal delay={0.2}><p className="mt-8 text-sm text-steel">{c.steps.note}</p></Reveal>
-          </div>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <PolicyCardScene icon={c.steps.card.icon} title={c.steps.card.title} rows={c.steps.card.rows} />
-          </Reveal>
-        </div>
-      </section>
-
       {/* Claims support */}
       <section className="relative overflow-hidden bg-navy py-14 text-white lg:py-20">
         <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-gold/10 blur-[90px]" />
@@ -201,15 +174,8 @@ export default function InsurancePage({ config: c }) {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="bg-canvas py-14 lg:py-20">
-        <Reveal className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <h2 className="text-3xl text-navy sm:text-4xl">{c.finalCta.h2}</h2>
-          <p className="mt-4 text-steel">{c.finalCta.p}</p>
-          <Link to="/contact" className={`${cta} mt-8`}>Ζητήστε προσφορά <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-          <p className="mx-auto mt-8 max-w-2xl text-xs text-steel/80">{INSURANCE_DISCLAIMER}</p>
-        </Reveal>
-      </section>
+            {/* Final CTA */}
+      <OfferSection steps={c.steps} cta={c.finalCta} note={c.steps.note} bg="bg-canvas" />
     </>
   );
 }

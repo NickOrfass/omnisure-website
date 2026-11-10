@@ -22,7 +22,7 @@ export default function ClaimsSupport() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <div className="relative overflow-hidden rounded-[24px] shadow-soft-lg">
-              <Image src={CLAIMS_IMG} alt="Ήρεμη λίμνη με ομίχλη και βουνά στο πρώτο φως της ημέρας" className="aspect-[16/10] w-full" fittingType="fill" />
+              <Image src={CLAIMS_IMG} alt="Αποζημιώσεις ασφαλιστικό πρακτορείο Ελευσίνα – Omnisure δίπλα σας μετά από ζημιά, ήρεμο τοπίο με λίμνη" className="aspect-[16/10] w-full" fittingType="fill" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/30 to-transparent" />
             </div>
           </Reveal>

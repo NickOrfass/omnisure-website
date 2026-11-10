@@ -69,7 +69,7 @@ export default function ServiceRows({ audience }) {
 
           <div className="hidden lg:col-span-5 lg:block">
             <div className="relative h-full overflow-hidden rounded-[28px] bg-navy text-white shadow-soft-lg">
-              <Image src={PHOTOS[2]} alt="" className="absolute inset-0 h-full w-full opacity-25" fittingType="fill" />
+              <Image src={PHOTOS[2]} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – ασφάλειες επιχειρήσεων, σύγχρονο εταιρικό κτίριο" className="absolute inset-0 h-full w-full opacity-25" fittingType="fill" />
               <div className="absolute inset-0 bg-navy/80" />
               <div className="relative flex h-full min-h-[460px] flex-col justify-between p-9">
                 <AnimatePresence mode="wait">

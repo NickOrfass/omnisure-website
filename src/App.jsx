@@ -12,15 +12,20 @@ const InsuranceSolutions = lazy(() => import('@/pages/InsuranceSolutions'));
 const IndividualInsurance = lazy(() => import('@/pages/IndividualInsurance'));
 const BusinessInsurance = lazy(() => import('@/pages/BusinessInsurance'));
 const ClaimsSupport = lazy(() => import('@/pages/ClaimsSupport'));
-const Partners = lazy(() => import('@/pages/Partners'));
 const Contact = lazy(() => import('@/pages/Contact'));
-const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
-const CookiePolicy = lazy(() => import('@/pages/CookiePolicy'));
-const Terms = lazy(() => import('@/pages/Terms'));
 const CarInsurance = lazy(() => import('@/pages/CarInsurance'));
 const HomeInsurance = lazy(() => import('@/pages/HomeInsurance'));
 const HealthInsurance = lazy(() => import('@/pages/HealthInsurance'));
 const LifeInsurance = lazy(() => import('@/pages/LifeInsurance'));
+const AccidentInsurance = lazy(() => import('@/pages/AccidentInsurance'));
+const BoatInsurance = lazy(() => import('@/pages/BoatInsurance'));
+const BusinessPropertyInsurance = lazy(() => import('@/pages/BusinessPropertyInsurance'));
+const ProfessionalLiabilityInsurance = lazy(() => import('@/pages/ProfessionalLiabilityInsurance'));
+const GeneralLiabilityInsurance = lazy(() => import('@/pages/GeneralLiabilityInsurance'));
+const EmployerLiabilityInsurance = lazy(() => import('@/pages/EmployerLiabilityInsurance'));
+const CyberInsurance = lazy(() => import('@/pages/CyberInsurance'));
+const CorporateHealthInsurance = lazy(() => import('@/pages/CorporateHealthInsurance'));
+const CommercialVehicleInsurance = lazy(() => import('@/pages/CommercialVehicleInsurance'));
 const TravelInsurance = lazy(() => import('@/pages/TravelInsurance'));
 // Add page imports here
 
@@ -41,13 +46,18 @@ function App() {
             <Route path="/health-insurance" element={<HealthInsurance />} />
             <Route path="/life-insurance" element={<LifeInsurance />} />
             <Route path="/travel-insurance" element={<TravelInsurance />} />
+            <Route path="/personal-accident-insurance" element={<AccidentInsurance />} />
+            <Route path="/boat-insurance" element={<BoatInsurance />} />
+            <Route path="/business-property-insurance" element={<BusinessPropertyInsurance />} />
+            <Route path="/professional-liability" element={<ProfessionalLiabilityInsurance />} />
+            <Route path="/general-liability" element={<GeneralLiabilityInsurance />} />
+            <Route path="/employer-liability" element={<EmployerLiabilityInsurance />} />
+            <Route path="/cyber-insurance" element={<CyberInsurance />} />
+            <Route path="/corporate-health-insurance" element={<CorporateHealthInsurance />} />
+            <Route path="/commercial-vehicle-insurance" element={<CommercialVehicleInsurance />} />
             <Route path="/business-insurance" element={<BusinessInsurance />} />
             <Route path="/claims-support" element={<ClaimsSupport />} />
-            <Route path="/partners" element={<Partners />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/cookie-policy" element={<CookiePolicy />} />
-            <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<PageNotFound />} />
           </Route>
         </Routes>

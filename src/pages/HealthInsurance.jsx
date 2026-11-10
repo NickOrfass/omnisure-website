@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OfferSection from "@/components/insurance/OfferSection";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Info } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -12,9 +13,9 @@ import CostSplitDemo from "@/components/health-insurance/CostSplitDemo";
 import WhoPanels from "@/components/health-insurance/WhoPanels";
 import TrueFalseDeck from "@/components/health-insurance/TrueFalseDeck";
 import CostHub from "@/components/health-insurance/CostHub";
-import StepsExplorer from "@/components/health-insurance/StepsExplorer";
+import HealthAttention from "@/components/health-insurance/HealthAttention";
 import { HEALTH as c } from "@/lib/insurance/health";
-import { INSURANCE_DISCLAIMER, buildJsonLd } from "@/lib/insurance";
+import { buildJsonLd } from "@/lib/insurance";
 import { upperNoTones } from "@/lib/utils";
 
 const JSON_LD = buildJsonLd(c);
@@ -130,9 +131,6 @@ export default function HealthInsurance() {
       {/* Βήματα */}
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-          <Head center label={c.steps.label} h2={c.steps.h2} sub={c.steps.sub} />
-          <Reveal delay={0.1}><StepsExplorer items={c.steps.items} /></Reveal>
-
           <Reveal delay={0.1} className="mt-8">
             <div className="grid overflow-hidden rounded-3xl border border-border bg-canvas lg:grid-cols-2">
               <div className="flex flex-col p-6 sm:p-9">
@@ -158,8 +156,16 @@ export default function HealthInsurance() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Τι να προσέξετε */}
       <section className="bg-canvas py-14 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
+          <Head label={c.attention.label} h2={c.attention.h2} sub={c.attention.p} />
+          <HealthAttention attention={c.attention} />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
@@ -171,15 +177,8 @@ export default function HealthInsurance() {
         </div>
       </section>
 
-      {/* Τελικό CTA */}
-      <section className="bg-white py-14 lg:py-20">
-        <Reveal className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <h2 className="text-3xl text-navy sm:text-4xl">{c.cta.h2}</h2>
-          <p className="mt-4 text-steel">{c.cta.p}</p>
-          <Link to="/contact" className={`${cta} mt-8`}>Ζητήστε προσφορά <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-          <p className="mx-auto mt-8 max-w-2xl text-xs text-steel/80">{INSURANCE_DISCLAIMER}</p>
-        </Reveal>
-      </section>
+            {/* Τελικό CTA */}
+      <OfferSection steps={c.steps} cta={c.cta} bg="bg-canvas" />
     </>
   );
 }

@@ -37,7 +37,7 @@ export default function BentoWhy() {
           <Reveal delay={0.05}><BenefitTile b={BENEFITS[0]} /></Reveal>
 
           <Reveal delay={0.1} className="relative min-h-[240px] overflow-hidden rounded-3xl lg:row-span-2">
-            <Image src={PHOTOS[0]} alt="Σύγχρονη διώροφη κατοικία με φωτισμένα τζαμιά το βράδυ" className="absolute inset-0 h-full w-full" fittingType="fill" />
+            <Image src={PHOTOS[0]} alt="Ασφάλεια σπιτιού Ελευσίνα – σύγχρονη κατοικία το βράδυ, Omnisure ασφαλιστικό πρακτορείο" className="absolute inset-0 h-full w-full" fittingType="fill" />
           </Reveal>
 
           <Reveal delay={0.15}><BenefitTile b={BENEFITS[1]} /></Reveal>

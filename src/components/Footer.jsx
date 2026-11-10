@@ -21,6 +21,8 @@ export default function Footer() {
               <li><Link to="/health-insurance" className="transition-colors hover:text-gold">Υγείας</Link></li>
               <li><Link to="/life-insurance" className="transition-colors hover:text-gold">Ζωής</Link></li>
               <li><Link to="/travel-insurance" className="transition-colors hover:text-gold">Ταξιδιού</Link></li>
+              <li><Link to="/personal-accident-insurance" className="transition-colors hover:text-gold">Ατυχήματος</Link></li>
+              <li><Link to="/boat-insurance" className="transition-colors hover:text-gold">Σκάφους</Link></li>
               <li><Link to="/business-insurance" className="transition-colors hover:text-gold">Επιχειρήσεων</Link></li>
             </ul>
           </div>
@@ -31,18 +33,12 @@ export default function Footer() {
               <li><Link to="/team" className="transition-colors hover:text-gold">Η Ομάδα Μας</Link></li>
               <li><Link to="/claims-support" className="transition-colors hover:text-gold">Αποζημιώσεις</Link></li>
               <li><Link to="/contact" className="transition-colors hover:text-gold">Επικοινωνία</Link></li>
-              <li><Link to="/partners" className="transition-colors hover:text-gold">Συνεργάτες</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold tracking-[0.18em] text-gold">{upperNoTones("Νομικά")}</h3>
-            <ul className="mt-5 space-y-3 text-sm text-white/75">
-              <li><Link to="/privacy-policy" className="transition-colors hover:text-gold">Πολιτική Απορρήτου</Link></li>
-              <li><Link to="/cookie-policy" className="transition-colors hover:text-gold">Πολιτική Cookies</Link></li>
-              <li><Link to="/terms" className="transition-colors hover:text-gold">Όροι & Προϋποθέσεις</Link></li>
-            </ul>
-            <div className="mt-6 space-y-2.5 text-sm text-white/75">
+            <h3 className="text-sm font-semibold tracking-[0.18em] text-gold">{upperNoTones("Επικοινωνία")}</h3>
+            <div className="mt-5 space-y-3 text-sm text-white/75">
               <a href={CONTACT.phoneHref} className="flex items-center gap-2 transition-colors hover:text-gold"><Phone className="h-4 w-4 text-gold" /> {CONTACT.phone}</a>
               <a href={CONTACT.emailHref} className="flex items-center gap-2 transition-colors hover:text-gold"><Mail className="h-4 w-4 text-gold" /> {CONTACT.email}</a>
               <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {CONTACT.address}</p>

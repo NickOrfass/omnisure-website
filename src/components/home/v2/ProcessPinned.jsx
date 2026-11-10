@@ -24,7 +24,7 @@ export default function ProcessPinned() {
         </Reveal>
 
         <div className="relative mt-12">
-          <div className="absolute left-7 right-7 top-7 hidden h-px bg-gradient-to-r from-gold/70 via-gold/40 to-gold/70 lg:block" />
+          <div aria-hidden="true" className="absolute left-7 right-[calc(25%-52px)] top-[27px] hidden h-0.5 rounded-full bg-gold lg:block" />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <Reveal key={s.num} delay={i * 0.1} className="relative">

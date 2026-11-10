@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 
 const PERSONAL_IMG = "/images/home/family-living-room.webp";
-const BUSINESS_IMG = "/images/home/glass-building.webp";
+const BUSINESS_IMG = "/images/home/asfalistiko-praktoreio-elefsina-epicheirisis.webp";
 
 export default function InsuranceSplit() {
   return (
@@ -15,7 +15,7 @@ export default function InsuranceSplit() {
           <Reveal>
             <div className="group relative overflow-hidden rounded-[24px] bg-white shadow-soft">
               <div className="relative h-64 overflow-hidden sm:h-72">
-                <Image src={PERSONAL_IMG} alt="Οικογένεια με δύο μικρά παιδιά γελά στον καναπέ του σπιτιού τους" className="h-full w-full" fittingType="fill" />
+                <Image src={PERSONAL_IMG} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – χαρούμενη οικογένεια στο σπίτι της, ασφάλειες ιδιωτών" className="h-full w-full" fittingType="fill" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
               </div>
               <div className="p-8">
@@ -30,7 +30,7 @@ export default function InsuranceSplit() {
           <Reveal delay={0.1}>
             <div className="group relative overflow-hidden rounded-[24px] bg-navy text-white shadow-soft">
               <div className="relative h-64 overflow-hidden sm:h-72">
-                <Image src={BUSINESS_IMG} alt="Γυάλινη πρόσοψη σύγχρονου εταιρικού κτιρίου με ανακλάσεις του ηλιοβασιλέματος" className="h-full w-full" fittingType="fill" />
+                <Image src={BUSINESS_IMG} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – ασφάλειες επιχειρήσεων, σύγχρονο εταιρικό κτίριο" className="h-full w-full" fittingType="fill" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
               </div>
               <div className="p-8">

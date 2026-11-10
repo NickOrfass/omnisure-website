@@ -34,7 +34,7 @@ function FlightScene({ stops }) {
     x.set(a.x); y.set(a.y); r.set((Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI);
   };
 
-  useEffect(() => { place(reduce ? 0.45 : 0); }, [reduce]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { place(reduce ? 0.45 : 0); }, [reduce]);  
   useAnimationFrame((time) => {
     if (reduce) return;
     place((time % 9000) / 9000);
@@ -68,11 +68,6 @@ function FlightScene({ stops }) {
         <path d={PLANE} fill="#E8A020" transform="scale(0.55)" />
       </motion.g>
 
-      {/* πύλη προστασίας πάνω από τη διαδρομή */}
-      <motion.g animate={reduce ? undefined : { y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}>
-        <path d="M280 108 L318 121 V150 Q318 174 280 190 Q242 174 242 150 V121 Z" fill="#E8A020" />
-        <motion.path d="M264 148 L277 161 L298 137" fill="none" stroke="#0b1a33" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 0.6 }} />
-      </motion.g>
     </svg>
   );
 }

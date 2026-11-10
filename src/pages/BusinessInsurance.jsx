@@ -7,7 +7,7 @@ import { Image } from "@/components/ui/image";
 import { BUSINESS_INSURANCE } from "@/lib/brand";
 
 const ICONS = { Building2, Briefcase, Scale, Users, ShieldAlert, HeartPulse, Truck };
-const IMG = "/images/home/glass-building.webp";
+const IMG = "/images/home/asfalistiko-praktoreio-elefsina-epicheirisis.webp";
 const FEATURES = ["Προσαρμοσμένα πακέτα για τη δραστηριότητά σας", "Σύγκριση πολλών ασφαλιστών", "Προστασία ανθρώπων και περιουσιακών στοιχείων", "Αφοσιωμένη υποστήριξη αποζημιώσεων"];
 
 export default function BusinessInsurance() {
@@ -17,7 +17,7 @@ export default function BusinessInsurance() {
 
       <section className="bg-canvas py-20 lg:py-28">
         <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <Reveal><div className="overflow-hidden rounded-[24px] shadow-soft-lg"><Image src={IMG} alt="Γυάλινη πρόσοψη σύγχρονου εταιρικού κτιρίου με ανακλάσεις του ηλιοβασιλέματος" className="aspect-[4/3] w-full" fittingType="fill" /></div></Reveal>
+          <Reveal><div className="overflow-hidden rounded-[24px] shadow-soft-lg"><Image src={IMG} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – ασφάλειες επιχειρήσεων, σύγχρονο εταιρικό κτίριο" className="aspect-[4/3] w-full" fittingType="fill" /></div></Reveal>
           <Reveal delay={0.1}>
             <SectionLabel>Επιχειρηματική Προστασία</SectionLabel>
             <h2 className="mt-5 text-3xl text-navy sm:text-4xl">Κάλυψη χτισμένη γύρω από την επιχείρησή σας.</h2>

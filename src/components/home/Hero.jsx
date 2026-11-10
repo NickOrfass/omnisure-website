@@ -6,12 +6,12 @@ import { Image } from "@/components/ui/image";
 import SectionLabel from "@/components/SectionLabel";
 import { useHoverPointer } from "@/hooks/use-hover-pointer";
 
-const HERO_ALTS = ["Σύγχρονη διώροφη κατοικία με φωτισμένα τζαμιά το βράδυ", "Οικογένεια με δύο μικρά παιδιά γελά στον καναπέ του σπιτιού τους", "Γυάλινη πρόσοψη σύγχρονου εταιρικού κτιρίου με ανακλάσεις του ηλιοβασιλέματος", "Ήρεμη λίμνη με ομίχλη και βουνά στο πρώτο φως της ημέρας"];
+const HERO_ALTS = ["Ασφάλεια σπιτιού Ελευσίνα – σύγχρονη κατοικία το βράδυ, Omnisure ασφαλιστικό πρακτορείο", "Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – χαρούμενη οικογένεια στο σπίτι της, ασφάλειες ιδιωτών", "Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – ασφάλειες επιχειρήσεων, σύγχρονο εταιρικό κτίριο", "Αποζημιώσεις ασφαλιστικό πρακτορείο Ελευσίνα – Omnisure δίπλα σας μετά από ζημιά, ήρεμο τοπίο με λίμνη"];
 
 const HERO_IMAGES = [
   "/images/home/house-night.webp",
-  "/images/home/family-living-room.webp",
-  "/images/home/glass-building.webp",
+  "/images/home/asfalistiko-praktoreio-elefsina-oikogeneia.webp",
+  "/images/home/asfalistiko-praktoreio-elefsina-epicheirisis.webp",
   "/images/home/calm-lake.webp",
 ];
 

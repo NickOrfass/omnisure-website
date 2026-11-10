@@ -103,11 +103,6 @@ export default function HouseScene({ className = "" }) {
         </motion.g>
       ))}
 
-      {/* floating protection badge */}
-      <motion.g animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}>
-        <path d="M320 10 L358 23 V52 Q358 76 320 92 Q282 76 282 52 V23 Z" fill="#E8A020" />
-        <motion.path d="M303 50 L316 63 L338 38" fill="none" stroke="#0b1a33" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 0.6 }} />
-      </motion.g>
     </svg>
   );
 }

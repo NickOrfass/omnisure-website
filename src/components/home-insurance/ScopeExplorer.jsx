@@ -22,7 +22,7 @@ function Cutaway({ mode }) {
         <motion.path d="M30 112 L200 22 L370 112" animate={{ stroke: bc }} transition={t} />
         <motion.rect x="60" y="112" width="280" height="150" animate={{ stroke: bc }} transition={t} />
         <motion.path d="M60 262 H340" strokeWidth="9" animate={{ stroke: bc }} transition={t} />
-        <motion.path d="M290 112 V70 H320 V112" animate={{ stroke: bc }} transition={t} />
+        <motion.path d="M290 69.5 V40 H320 V85.5" animate={{ stroke: bc }} transition={t} />
         <motion.path d="M200 112 V262" strokeDasharray="2 9" strokeWidth="3" animate={{ stroke: bc }} transition={t} />
         <motion.rect x="80" y="130" width="46" height="38" rx="3" strokeWidth="3.5" animate={{ stroke: bc }} transition={t} />
         <motion.rect x="268" y="130" width="46" height="38" rx="3" strokeWidth="3.5" animate={{ stroke: bc }} transition={t} />

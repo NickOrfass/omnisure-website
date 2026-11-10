@@ -18,7 +18,7 @@ export default function IndividualInsurance() {
 
       <section className="bg-canvas py-20 lg:py-28">
         <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <Reveal><div className="overflow-hidden rounded-[24px] shadow-soft-lg"><Image src={IMG} alt="Οικογένεια με δύο μικρά παιδιά γελά στον καναπέ του σπιτιού τους" className="aspect-[4/3] w-full" fittingType="fill" /></div></Reveal>
+          <Reveal><div className="overflow-hidden rounded-[24px] shadow-soft-lg"><Image src={IMG} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – χαρούμενη οικογένεια στο σπίτι της, ασφάλειες ιδιωτών" className="aspect-[4/3] w-full" fittingType="fill" /></div></Reveal>
           <Reveal delay={0.1}>
             <SectionLabel>Ατομική Προστασία</SectionLabel>
             <h2 className="mt-5 text-3xl text-navy sm:text-4xl">Κάλυψη που ταιριάζει στη ζωή σας.</h2>

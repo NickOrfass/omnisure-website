@@ -2,6 +2,15 @@ import { CAR } from "./car.js";
 import { HOME } from "./home.js";
 import { HEALTH } from "./health.js";
 import { LIFE } from "./life.js";
+import { ACCIDENT } from "./accident.js";
+import { BOAT } from "./boat.js";
+import { BUSINESS_PROPERTY } from "./business-property.js";
+import { PROFESSIONAL_LIABILITY } from "./professional-liability.js";
+import { GENERAL_LIABILITY } from "./general-liability.js";
+import { EMPLOYER_LIABILITY } from "./employer-liability.js";
+import { CYBER } from "./cyber.js";
+import { CORPORATE_HEALTH } from "./corporate-health.js";
+import { COMMERCIAL_VEHICLE } from "./commercial-vehicle.js";
 import { TRAVEL } from "./travel.js";
 import { buildJsonLd } from "./builder.js";
 
@@ -9,7 +18,7 @@ export const INSURANCE_DISCLAIMER =
   "Οι καλύψεις και οι όροι εξαρτώνται από το εκάστοτε ασφαλιστήριο και την ασφαλιστική εταιρεία. Η Omnisure ενεργεί ως ασφαλιστικός διαμεσολαβητής. Η υποβολή αιτήματος προσφοράς δεν ενεργοποιεί ασφαλιστική κάλυψη.";
 
 // Όλες οι σελίδες ασφάλισης. Για νέα σελίδα: φτιάξτε ένα αρχείο περιεχομένου και προσθέστε το εδώ.
-export const INSURANCE_PAGES = [CAR, HOME, HEALTH, LIFE, TRAVEL];
+export const INSURANCE_PAGES = [CAR, HOME, HEALTH, LIFE, TRAVEL, ACCIDENT, BOAT, BUSINESS_PROPERTY, PROFESSIONAL_LIABILITY, GENERAL_LIABILITY, EMPLOYER_LIABILITY, CYBER, CORPORATE_HEALTH, COMMERCIAL_VEHICLE];
 
 export const insurancePath = (slug, fallback) => INSURANCE_PAGES.find((p) => p.slug === slug)?.path ?? fallback;
 

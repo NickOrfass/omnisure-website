@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import OfferSection from "@/components/insurance/OfferSection";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -11,8 +12,9 @@ import RiskFlipGrid from "@/components/home-insurance/RiskFlipGrid";
 import AskChecklist from "@/components/home-insurance/AskChecklist";
 import UnderinsuranceDemo from "@/components/home-insurance/UnderinsuranceDemo";
 import ClaimsStepper from "@/components/home-insurance/ClaimsStepper";
+import HomeAttention from "@/components/home-insurance/HomeAttention";
 import { HOME as c } from "@/lib/insurance/home";
-import { INSURANCE_DISCLAIMER, buildJsonLd } from "@/lib/insurance";
+import { buildJsonLd } from "@/lib/insurance";
 
 const JSON_LD = buildJsonLd(c);
 const cta = "group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-navy transition-all hover:-translate-y-0.5 hover:bg-gold-dark";
@@ -134,6 +136,21 @@ export default function HomeInsurance() {
         </div>
       </section>
 
+      {/* Τι να προσέξετε */}
+      <section className="bg-canvas py-14 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
+          <Reveal className="mb-10 max-w-2xl">
+            <SectionLabel>{c.attention.label}</SectionLabel>
+            <h2 className="mt-5 text-3xl text-navy sm:text-4xl">{c.attention.h2}</h2>
+            <p className="mt-4 text-steel">{c.attention.p}</p>
+          </Reveal>
+          <HomeAttention attention={c.attention} />
+          <Reveal className="mt-8">
+            <p className="flex items-center gap-3 rounded-2xl bg-navy p-5 font-heading text-lg leading-snug text-white"><span className="h-8 w-1 shrink-0 rounded-full bg-gold" />{c.attention.closing}</p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
@@ -150,15 +167,8 @@ export default function HomeInsurance() {
         </div>
       </section>
 
-      {/* Τελικό CTA */}
-      <section className="bg-canvas py-14 lg:py-20">
-        <Reveal className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <h2 className="text-3xl text-navy sm:text-4xl">{c.cta.h2}</h2>
-          <p className="mt-4 text-steel">{c.cta.p}</p>
-          <Link to="/contact" className={`${cta} mt-8`}>Ζητήστε προσφορά <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-          <p className="mx-auto mt-8 max-w-2xl text-xs text-steel/80">{INSURANCE_DISCLAIMER}</p>
-        </Reveal>
-      </section>
+            {/* Τελικό CTA */}
+      <OfferSection steps={c.steps} cta={c.cta} bg="bg-canvas" />
     </>
   );
 }

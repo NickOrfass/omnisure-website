@@ -17,10 +17,10 @@ const schema = z.object({
   reason: z.string().min(1, "Παρακαλώ επιλέξτε λόγο"),
   contactMethod: z.string().min(1, "Παρακαλώ επιλέξτε προτίμηση"),
   message: z.string().optional(),
-  consent: z.literal(true, { errorMap: () => ({ message: "Παρακαλώ αποδεχτείτε την Πολιτική Απορρήτου" }) }),
+  consent: z.literal(true, { errorMap: () => ({ message: "Παρακαλώ δώστε τη συναίνεσή σας" }) }),
 });
 
-const CONTACT_METHODS = ["Τηλέφωνο", "Email", "WhatsApp"];
+const CONTACT_METHODS = ["Τηλέφωνο", "Email"];
 
 export default function QuoteForm({ compact = false }) {
   const [submitted, setSubmitted] = useState(false);
@@ -71,7 +71,7 @@ export default function QuoteForm({ compact = false }) {
       <Field label="Μήνυμα" error={errors.message}><Textarea {...register("message")} rows={compact ? 3 : 4} placeholder="Πείτε μας τι θα θέλατε να ασφαλίσετε..." /></Field>
       <label className="flex items-start gap-3 text-sm text-steel">
         <input type="checkbox" {...register("consent")} className="mt-0.5 h-4 w-4 rounded border-input accent-gold" />
-        <span>Συμφωνώ με την <a href="/privacy-policy" className="font-semibold text-navy underline">Πολιτική Απορρήτου</a> και συναινώ να επικοινωνήσετε μαζί μου σχετικά με το αίτημά μου.</span>
+        <span>Συναινώ να επικοινωνήσετε μαζί μου σχετικά με το αίτημά μου.</span>
       </label>
       {errors.consent && <p className="text-sm text-destructive">{errors.consent.message}</p>}
       <button type="submit" disabled={isSubmitting} className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-navy transition-all hover:-translate-y-0.5 hover:bg-gold-dark disabled:opacity-70">

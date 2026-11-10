@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -8,7 +8,7 @@ import { CONTACT } from "@/lib/brand";
 export default function Contact() {
   return (
     <>
-      <PageHero label="Επικοινωνία" title="Μιλήστε με Σύμβουλο Ασφάλισης." subtitle="Πείτε μας τι θα θέλατε να ασφαλίσετε ή ρωτήστε μας ό,τι θέλετε — η ομάδα μας θα σας απαντήσει με εξατομικευμένες επιλογές και ξεκάθαρη καθοδήγηση." />
+      <PageHero label="Επικοινωνία" title="Μιλήστε με Σύμβουλο Ασφάλισης." subtitle="Πείτε μας τι θα θέλατε να ασφαλίσετε ή ρωτήστε μας ό,τι θέλετε, η ομάδα μας θα σας απαντήσει με εξατομικευμένες επιλογές και ξεκάθαρη καθοδήγηση." />
 
       <section className="bg-canvas py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
@@ -26,10 +26,6 @@ export default function Contact() {
                 <a href={CONTACT.emailHref} className="group flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-colors hover:border-gold/50">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><Mail className="h-5 w-5" /></span>
                   <div><p className="text-sm text-steel">Email</p><p className="text-lg font-semibold text-navy group-hover:text-gold">{CONTACT.email}</p></div>
-                </a>
-                <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="group flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-colors hover:border-gold/50">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><MessageCircle className="h-5 w-5" /></span>
-                  <div><p className="text-sm text-steel">WhatsApp</p><p className="text-lg font-semibold text-navy group-hover:text-gold">Συνομιλήστε μαζί μας</p></div>
                 </a>
                 <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold"><MapPin className="h-5 w-5" /></span>
