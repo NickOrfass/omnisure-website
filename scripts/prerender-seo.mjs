@@ -39,7 +39,8 @@ function applyMeta(html, route, meta) {
 
 for (const [route, meta] of Object.entries(SEO_ROUTES)) {
   if (route === "/") {
-    writeFileSync(path.join(distDir, "index.html"), applyMeta(template, route, meta));
+    const home = applyMeta(template, route, meta).replace("</head>", `<link rel="preload" as="image" href="/images/home/asfalistiko-praktoreio-elefsina-oikogeneia.webp" fetchpriority="high" /></head>`);
+    writeFileSync(path.join(distDir, "index.html"), home);
     continue;
   }
   const dir = path.join(distDir, route.slice(1));

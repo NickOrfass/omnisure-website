@@ -63,7 +63,7 @@ export default function QuoteForm({ compact = false }) {
           </select>
         </Field>
         <Field label="Προτιμώμενος Τρόπος Επικοινωνίας" error={errors.contactMethod}>
-          <select {...register("contactMethod")} className="h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-ink focus:border-gold focus:outline-none">
+          <select aria-label="Προτιμώμενος Τρόπος Επικοινωνίας" {...register("contactMethod")} className="h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-ink focus:border-gold focus:outline-none">
             {CONTACT_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
         </Field>
