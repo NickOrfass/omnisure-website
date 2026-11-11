@@ -1,9 +1,22 @@
-// Μετά τη φόρτωση της αρχικής, κατεβάζει στο παρασκήνιο τα υπόλοιπα κομμάτια του site, ώστε η αλλαγή σελίδας να είναι άμεση.
+// Κατεβάζει στο παρασκήνιο τα υπόλοιπα κομμάτια του site, ώστε η αλλαγή σελίδας να είναι άμεση. Ξεκινά μόλις ο επισκέπτης
+// αγγίξει ή κινήσει κάτι στη σελίδα (ή 10 δευτ. μετά τη φόρτωση), ώστε να μη συναγωνίζεται την αρχική φόρτωση.
 const pages = import.meta.glob("../pages/*.jsx");
 
 export function prefetchPages() {
-  const run = () => Object.values(pages).forEach((load) => load().catch(() => {}));
-  const start = () => ("requestIdleCallback" in window ? window.requestIdleCallback(run, { timeout: 4000 }) : setTimeout(run, 2000));
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+  let started = false;
+  const events = ["pointerdown", "pointermove", "touchstart", "keydown", "scroll"];
+  const run = () => {
+    if (started) return;
+    started = true;
+    events.forEach((e) => window.removeEventListener(e, run));
+    const go = () => Object.values(pages).forEach((load) => load().catch(() => {}));
+    if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 2000 });
+    else setTimeout(go, 500);
+  };
+  const arm = () => {
+    events.forEach((e) => window.addEventListener(e, run, { passive: true, once: false }));
+    setTimeout(run, 10000);
+  };
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
 }

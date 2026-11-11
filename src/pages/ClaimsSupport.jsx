@@ -4,7 +4,6 @@ import JsonLd from "@/components/JsonLd";
 import FAQAccordion from "@/components/home/FAQAccordion";
 import { ClaimsHero } from "@/components/claims/ClaimsHero";
 import { AssessBlock, ContactPanel, DocTabs, FirstSteps, Head, ProcessBlock, SupportBlock } from "@/components/claims/ClaimsParts";
-import { RelatedLinks } from "@/components/employer-liability/EmployerParts";
 import { CLAIMS as c } from "@/lib/insurance/claims";
 import { buildJsonLd } from "@/lib/insurance/builder";
 import { CONTACT } from "@/lib/brand";
@@ -74,15 +73,11 @@ export default function ClaimsSupport() {
         </div>
       </section>
 
-      {/* FAQ + σχετικές σελίδες */}
+      {/* FAQ */}
       <section className="bg-canvas py-12 lg:py-16">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
-        </div>
-        <div className="mx-auto mt-14 max-w-[1000px] px-5 lg:px-8">
-          <Reveal className="mb-6 text-center"><p className="font-heading text-2xl text-navy">Δείτε επίσης</p></Reveal>
-          <RelatedLinks links={c.links} />
         </div>
       </section>
 

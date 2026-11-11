@@ -7,7 +7,7 @@ import FAQAccordion from "@/components/home/FAQAccordion";
 import { EmployerHero } from "@/components/employer-liability/EmployerHero";
 import {
   AskRow, Benefits, CautionTape, CheckChips, ClaimsFlow, ConditionChain, ExclusionCards, FactorPills, NotSame,
-  RelatedLinks, TickList, WorkplaceTiles,
+  TickList, WorkplaceTiles,
 } from "@/components/employer-liability/EmployerParts";
 import { EMPLOYER_LIABILITY as c } from "@/lib/insurance/employer-liability";
 import { buildJsonLd } from "@/lib/insurance";
@@ -136,10 +136,6 @@ export default function EmployerLiabilityInsurance() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
-        </div>
-        <div className="mx-auto mt-16 max-w-[1000px] px-5 lg:px-8">
-          <Reveal className="mb-6 text-center"><p className="font-heading text-2xl text-navy">Δείτε επίσης</p></Reveal>
-          <RelatedLinks links={c.links} />
         </div>
       </section>
 

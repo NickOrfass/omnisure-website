@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import FAQAccordion from "@/components/home/FAQAccordion";
 import { CyberHero } from "@/components/cyber/CyberHero";
 import { ClaimsBand, CoverTabs, ExclBlock, HelpBlock, InsurerAsks, TermsBlock, WhoBlock } from "@/components/cyber/CyberParts";
-import { FactorPills, RelatedLinks } from "@/components/employer-liability/EmployerParts";
+import { FactorPills } from "@/components/employer-liability/EmployerParts";
 import { CYBER as c } from "@/lib/insurance/cyber";
 import { buildJsonLd } from "@/lib/insurance";
 
@@ -99,10 +99,6 @@ export default function CyberInsurance() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
-        </div>
-        <div className="mx-auto mt-14 max-w-[1000px] px-5 lg:px-8">
-          <Reveal className="mb-6 text-center"><p className="font-heading text-2xl text-navy">Δείτε επίσης</p></Reveal>
-          <RelatedLinks links={c.links} />
         </div>
       </section>
 

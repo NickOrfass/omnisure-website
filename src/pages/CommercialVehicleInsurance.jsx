@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/home/FAQAccordion";
 import OfferSection from "@/components/insurance/OfferSection";
 import { CvHero } from "@/components/commercial-vehicle/CvHero";
 import { CoverLadder, Dashboard, Gauge, SignSteps, UseToggles, WhoBlock } from "@/components/commercial-vehicle/CvParts";
-import { FactorPills, RelatedLinks } from "@/components/employer-liability/EmployerParts";
+import { FactorPills } from "@/components/employer-liability/EmployerParts";
 import { COMMERCIAL_VEHICLE as c } from "@/lib/insurance/commercial-vehicle";
 import { buildJsonLd } from "@/lib/insurance";
 
@@ -113,10 +113,6 @@ export default function CommercialVehicleInsurance() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
-        </div>
-        <div className="mx-auto mt-14 max-w-[1000px] px-5 lg:px-8">
-          <Reveal className="mb-6 text-center"><p className="font-heading text-2xl text-navy">Δείτε επίσης</p></Reveal>
-          <RelatedLinks links={c.links} />
         </div>
       </section>
 

@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/home/FAQAccordion";
 import OfferSection from "@/components/insurance/OfferSection";
 import { CorpHero } from "@/components/corporate-health/CorpHero";
 import { BenefitStage, BudgetFlow, ExclBlock, FloatPills, UsePaths, WhoBlock } from "@/components/corporate-health/CorpParts";
-import { ClaimsFlow, RelatedLinks } from "@/components/employer-liability/EmployerParts";
+import { ClaimsFlow } from "@/components/employer-liability/EmployerParts";
 import { CORPORATE_HEALTH as c } from "@/lib/insurance/corporate-health";
 import { buildJsonLd } from "@/lib/insurance";
 
@@ -108,10 +108,6 @@ export default function CorporateHealthInsurance() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <Head center label="Συχνές ερωτήσεις" h2={c.faqTitle} />
           <Reveal delay={0.1}><FAQAccordion items={c.faq} /></Reveal>
-        </div>
-        <div className="mx-auto mt-14 max-w-[1000px] px-5 lg:px-8">
-          <Reveal className="mb-6 text-center"><p className="font-heading text-2xl text-navy">Δείτε επίσης</p></Reveal>
-          <RelatedLinks links={c.links} />
         </div>
       </section>
 
