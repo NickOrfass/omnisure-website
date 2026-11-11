@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, Building2, Briefcase, Scale, Users, ShieldAlert, Truck, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, PawPrint, Globe, Building2, Briefcase, Scale, Users, ShieldAlert, Truck, Phone } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { PERSONAL_INSURANCE, BUSINESS_INSURANCE, CONTACT } from "@/lib/brand";
 import { insurancePath } from "@/lib/insurance";
 import { cn } from "@/lib/utils";
 
-const ICONS = { Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, Building2, Briefcase, Scale, Users, ShieldAlert, Truck };
+const ICONS = { Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, PawPrint, Globe, Building2, Briefcase, Scale, Users, ShieldAlert, Truck };
 
 // Μεγάλη κάρτα για τις βασικές λύσεις. Ολόκληρη η κάρτα είναι σύνδεσμος. Στο hover η χρυσή λωρίδα γεμίζει και το εικονίδιο γέρνει.
 function FeaturedCard({ item, to, cta, dark, i }) {

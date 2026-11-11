@@ -7,6 +7,7 @@ import {
   Building2, Factory, Package, Ruler, Store, Warehouse, Search,
   Banknote, Calculator, DraftingCompass, Gavel, HardHat, Laptop, Lightbulb, PenLine, TriangleAlert,
   Bandage, Dumbbell, Footprints, Plus, Utensils, FolderOpen,
+  PawPrint, Dog, Cat, Syringe, Fingerprint, Network, Layers,
 } from "lucide-react";
 
 // Τα εικονίδια των σελίδων ασφάλισης αναφέρονται στα αρχεία περιεχομένου με το όνομά τους.
@@ -19,6 +20,7 @@ export const ICONS = {
   Building2, Factory, Package, Ruler, Store, Warehouse, Search,
   Banknote, Calculator, DraftingCompass, Gavel, HardHat, Laptop, Lightbulb, PenLine, TriangleAlert,
   Bandage, Dumbbell, Footprints, Plus, Utensils, FolderOpen,
+  PawPrint, Dog, Cat, Syringe, Fingerprint, Network, Layers,
 };
 
 export const iconFor = (name) => ICONS[name] ?? ShieldCheck;

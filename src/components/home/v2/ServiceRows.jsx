@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, ArrowRight, ArrowUpRight, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpRight, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { AUDIENCES, PHOTOS } from "./audience";
 import { insurancePath } from "@/lib/insurance";
 
-const ICONS = { Activity, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, Scale, ShieldAlert, ShieldCheck, Truck, Users };
+const ICONS = { Activity, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users };
 
 export default function ServiceRows({ audience }) {
   const { services, path, label } = AUDIENCES[audience];

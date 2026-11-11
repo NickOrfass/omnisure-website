@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, Check } from "lucide-react";
+import { ArrowRight, Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, PawPrint, Globe, Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -7,7 +7,7 @@ import { Image } from "@/components/ui/image";
 import { PERSONAL_INSURANCE } from "@/lib/brand";
 import { insurancePath } from "@/lib/insurance";
 
-const ICONS = { Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat };
+const ICONS = { Car, Home, HeartPulse, ShieldCheck, Plane, Activity, Sailboat, PawPrint, Globe };
 const IMG = "/images/home/family-living-room.webp";
 const FEATURES = ["Κάλυψη προσαρμοσμένη στις ανάγκες σας", "Επιλογές από πολλούς ασφαλιστές", "Ξεκάθαρη συμβουλευτική χωρίς ορολογία", "Συνεχής αναθεώρηση και υποστήριξη"];
 

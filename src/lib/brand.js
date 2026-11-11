@@ -29,6 +29,8 @@ export const PERSONAL_INSURANCE = [
   { slug: "life-insurance", title: "Ασφάλεια Ζωής", icon: "ShieldCheck", desc: "Οικονομική ασφάλεια και ηρεμία για τους ανθρώπους που εξαρτώνται από εσάς." },
   { slug: "travel-insurance", title: "Ασφάλεια Ταξιδιού", icon: "Plane", desc: "Κάλυψη ιατρική, ακύρωσης και αποσκευών όπου κι αν σας πάει το ταξίδι." },
   { slug: "personal-accident-insurance", title: "Ατύχημα", icon: "Activity", desc: "Υποστήριξη και αποζημίωση σε περίπτωση απρόσμενου ατυχήματος." },
+  { slug: "pet-insurance", title: "Ασφάλεια Κατοικιδίου", icon: "PawPrint", desc: "Κτηνιατρικά έξοδα και ευθύνη ιδιοκτήτη για τον σκύλο ή τη γάτα σας." },
+  { slug: "foreigners-insurance", title: "Ασφάλιση Αλλοδαπών", icon: "Globe", desc: "Προσωπικό ατύχημα και περίθαλψη για πολίτες άλλων χωρών που ζουν στην Ελλάδα." },
   { slug: "boat-insurance", title: "Σκάφος / Yacht", icon: "Sailboat", desc: "Σχεδιασμένη θαλάσσια κάλυψη για το σκάφος, το πλήρωμα και τους επιβάτες σας." },
 ];
 

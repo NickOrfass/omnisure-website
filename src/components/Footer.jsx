@@ -23,6 +23,8 @@ export default function Footer() {
               <li><Link to="/travel-insurance" className="transition-colors hover:text-gold">Ταξιδιού</Link></li>
               <li><Link to="/personal-accident-insurance" className="transition-colors hover:text-gold">Ατυχήματος</Link></li>
               <li><Link to="/boat-insurance" className="transition-colors hover:text-gold">Σκάφους</Link></li>
+              <li><Link to="/pet-insurance" className="transition-colors hover:text-gold">Κατοικιδίου</Link></li>
+              <li><Link to="/foreigners-insurance" className="transition-colors hover:text-gold">Αλλοδαπών</Link></li>
               <li><Link to="/business-insurance" className="transition-colors hover:text-gold">Επιχειρήσεων</Link></li>
             </ul>
           </div>
