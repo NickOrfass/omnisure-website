@@ -39,7 +39,8 @@ function applyMeta(html, route, meta) {
 
 for (const [route, meta] of Object.entries(SEO_ROUTES)) {
   if (route === "/") {
-    const home = applyMeta(template, route, meta).replace("</head>", `<link rel="preload" as="image" href="/images/home/asfalistiko-praktoreio-elefsina-oikogeneia.webp" fetchpriority="high" /></head>`);
+    // Στατικό H1 για crawlers χωρίς JavaScript. Η React το αντικαθιστά με createRoot μόλις φορτώσει.
+    const home = applyMeta(template, route, meta).replace('<div id="root"></div>', '<div id="root"><h1>Omnisure I.K.E. | Ασφαλιστικό Πρακτορείο: Τι θέλετε να προστατεύσετε;</h1></div>').replace("</head>", `<link rel="preload" as="image" href="/images/home/asfalistiko-praktoreio-elefsina-oikogeneia.webp" fetchpriority="high" /></head>`);
     writeFileSync(path.join(distDir, "index.html"), home);
     continue;
   }
