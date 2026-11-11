@@ -1,5 +1,5 @@
 // Κεντρικά δεδομένα brand + περιεχομένου για Omnisure I.K.E.
-import logoImage from "@/assets/logo.png";
+import logoImage from "@/assets/logo.webp";
 
 export const LOGO_URL = logoImage;
 export const COMPANY_NAME = "Omnisure";

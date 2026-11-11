@@ -50,7 +50,7 @@ export default function Testimonials() {
                     <div className="flex gap-1 text-gold">{Array.from({ length: 5 }).map((_, j) => <Star key={j} className="h-5 w-5 fill-gold" />)}</div>
                     <blockquote className="mt-5 flex-1 text-lg text-ink">"{t.quote}"</blockquote>
                     <figcaption className="mt-6 flex items-center gap-3">
-                      {t.photo && <img src={t.photo} alt={`Φωτογραφία: ${t.name}`} className="h-12 w-12 shrink-0 rounded-full object-cover" />}
+                      {t.photo && <img src={t.photo} alt={`Φωτογραφία: ${t.name}`} width={120} height={120} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-full object-cover" />}
                       <span><p className="font-semibold text-navy">{t.name}</p><p className="text-sm text-steel">{t.role}</p></span>
                     </figcaption>
                   </figure>

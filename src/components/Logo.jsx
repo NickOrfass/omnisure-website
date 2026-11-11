@@ -6,6 +6,8 @@ export default function Logo({ className, variant = "light", withTagline = true 
     <div className={cn("flex items-center gap-1.5", className)}>
       <img
         src={LOGO_URL}
+        width={160}
+        height={160}
         alt="Omnisure I.K.E. – Ασφαλιστικό Πρακτορείο Ελευσίνα"
         className={cn(
           "h-auto w-auto object-contain",
