@@ -57,7 +57,7 @@ export default function QuoteForm({ compact = false }) {
       </div>
       <div className={cn("grid gap-4", !compact && "sm:grid-cols-2")}>
         <Field label="Λόγος Επικοινωνίας" error={errors.reason}>
-          <select {...register("reason")} className="h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-ink focus:border-gold focus:outline-none">
+          <select aria-label="Λόγος Επικοινωνίας" {...register("reason")} className="h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-ink focus:border-gold focus:outline-none">
             <option value="">Επιλέξτε λόγο</option>
             {CONTACT_REASONS.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>

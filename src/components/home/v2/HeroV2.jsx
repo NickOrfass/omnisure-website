@@ -53,7 +53,7 @@ export default function HeroV2({ audience, setAudience }) {
         <AnimatePresence initial={false}>
           <motion.div key={audience} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0">
             <motion.div initial={{ scale: reduce ? 1 : 1.14 }} animate={{ scale: 1 }} transition={{ duration: 16, ease: "easeOut" }} className="h-full w-full">
-              <Image src={current.photo} alt={current.photoAlt} className={cn("h-full w-full", current.photoPos)} fittingType="fill" />
+              <Image src={current.photo} alt={current.photoAlt} fetchPriority="high" decoding="async" className={cn("h-full w-full", current.photoPos)} fittingType="fill" />
             </motion.div>
           </motion.div>
         </AnimatePresence>

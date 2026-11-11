@@ -11,7 +11,7 @@ export default function PartnerCard({ name, logo, className }) {
       )}
     >
       {logo && !failed ? (
-        <img src={logo} alt={`Λογότυπο ${name}`} draggable={false} onError={() => setFailed(true)} className="max-h-14 w-auto max-w-full object-contain mix-blend-multiply" />
+        <img src={logo} alt={`Λογότυπο ${name}`} draggable={false} loading="lazy" decoding="async" onError={() => setFailed(true)} className="max-h-14 w-auto max-w-full object-contain mix-blend-multiply" />
       ) : (
         <span className="text-center font-heading text-lg text-navy/70 transition-colors hover:text-navy">{name}</span>
       )}
