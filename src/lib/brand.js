@@ -69,7 +69,7 @@ export const TEAM = [
   {
     name: "Θεόδωρος Ορφανίδης",
     role: "Ασφαλιστικός Πράκτορας",
-    photo: "/team/theodoros-orfanidis.jpg",
+    photo: "/team/theodoros-orfanidis.webp",
     greeting: "Εσείς ξέρετε τι έχει αξία στη ζωή σας. Εμείς σας βοηθάμε να το προστατεύσετε.",
     bio: [
       "Το σπίτι σας, η οικογένειά σας, η επιχείρηση που χτίζετε. Πίσω από κάθε ασφαλιστική ανάγκη υπάρχει κάτι προσωπικό. Στην Omnisure, ξεκινάμε από αυτό: όσα έχουν σημασία για εσάς.",
@@ -82,7 +82,7 @@ export const TEAM = [
   {
     name: "Βασιλική Μαρούγκα",
     role: "Ασφαλιστικός Πράκτορας",
-    photo: "/team/vasiliki-marouga.jpg",
+    photo: "/team/vasiliki-marouga.webp",
     bio: [
       "Στέκεται δίπλα στους πελάτες σε κάθε βήμα, από την πρώτη επικοινωνία και την έκδοση του ασφαλιστηρίου έως τη διαχείριση μιας αποζημίωσης.",
       "Σας εξηγεί με απλά λόγια τα επόμενα βήματα, ώστε να ξέρετε πάντα τι να περιμένετε και σε ποιον να απευθυνθείτε.",
@@ -96,7 +96,7 @@ export const TEAM = [
 export const TEAM_DUO = {
   names: "Θεόδωρος Ορφανίδης & Βασιλική Μαρούγκα",
   role: "Ασφαλιστικοί Πράκτορες",
-  photo: "/team/theodoros-and-vasiliki.jpg",
+  photo: "/team/theodoros-and-vasiliki.webp",
   alt: "Ο Θεόδωρος Ορφανίδης και η Βασιλική Μαρούγκα στο γραφείο της Omnisure",
   points: [
     "Προσωπική εξυπηρέτηση στο γραφείο μας",
@@ -110,7 +110,7 @@ export const TEAM_DUO = {
 // kicker/title φαίνονται πάντα· caption/note ανοίγουν με hover.
 export const TEAM_MOMENTS = [
   {
-    src: "/team/moment-mega-brokers-2022.jpg",
+    src: "/team/moment-mega-brokers-2022.webp",
     ratio: 1000 / 1267,
     alt: "Στα βραβεία πωλήσεων 2022 της Mega Brokers",
     kicker: "Εκδήλωση, 9 Ιουνίου 2022",
@@ -119,7 +119,7 @@ export const TEAM_MOMENTS = [
     note: "Στο φόντο, το σύνθημα «Partners for life.»",
   },
   {
-    src: "/team/moment-mega-brokers.jpg",
+    src: "/team/moment-mega-brokers.webp",
     ratio: 1024 / 683,
     alt: "Στα βραβεία πωλήσεων 2023 της Mega Brokers",
     kicker: "Εκδήλωση, 29 Ιουνίου 2023",
@@ -128,7 +128,7 @@ export const TEAM_MOMENTS = [
     note: "Το σύνθημα της εκδήλωσης: «Η ασφάλιση έχει όνομα.»",
   },
   {
-    src: "/team/moment-mega-brokers-2024.jpg",
+    src: "/team/moment-mega-brokers-2024.webp",
     ratio: 1000 / 1200,
     alt: "Ο Θεόδωρος Ορφανίδης με το βραβείο του στα βραβεία πωλήσεων 2024 της Mega Brokers",
     kicker: "Εκδήλωση, 12 Σεπτεμβρίου 2024",
@@ -137,7 +137,7 @@ export const TEAM_MOMENTS = [
     note: "Με το βραβείο των Mega Awards 2024 στα χέρια.",
   },
   {
-    src: "/team/moment-mega-brokers-2025.jpg",
+    src: "/team/moment-mega-brokers-2025.webp",
     ratio: 1000 / 1173,
     alt: "Ο Θεόδωρος Ορφανίδης στα βραβεία πωλήσεων 2025 της Mega Brokers",
     kicker: "Εκδήλωση, 30 Οκτωβρίου 2025",
@@ -146,7 +146,7 @@ export const TEAM_MOMENTS = [
     note: "Με το βραβείο στα χέρια.",
   },
   {
-    src: "/team/moment-mega-brokers-2026.jpg",
+    src: "/team/moment-mega-brokers-2026.webp",
     ratio: 807 / 1500,
     alt: "Στα βραβεία πωλήσεων 2026 της Mega Brokers",
     kicker: "Εκδήλωση, 2026",
@@ -155,7 +155,7 @@ export const TEAM_MOMENTS = [
     note: "Με το βραβείο στα χέρια, μπροστά από το φόντο των Sales Awards 2026.",
   },
   {
-    src: "/team/moment-germanos-hd.jpg",
+    src: "/team/moment-germanos-hd.webp",
     ratio: 1000 / 1438,
     alt: "Με τον ιδιοκτήτη του καταστήματος Γερμανός",
     kicker: "Επίσκεψη",
