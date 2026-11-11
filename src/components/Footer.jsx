@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowUp, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { CONTACT } from "@/lib/brand";
 import { upperNoTones } from "@/lib/utils";
 
@@ -49,9 +49,18 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row">
-          <p>© 2026 Omnisure I.K.E. Με επιφύλαξη παντός δικαιώματος.</p>
-          <p className="text-xs text-white/40">Στοιχεία μητρώου διαμεσολαβητή Ελλάδας/ΕΕ θα προστεθούν μόλις παρασχεθούν.</p>
+        <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-center text-sm text-white/60 sm:flex-row sm:text-left">
+          <div className="space-y-1">
+            <p>© 2026 Omnisure I.K.E. Με επιφύλαξη παντός δικαιώματος.</p>
+            <p>
+              Designed by{" "}
+              <a href="https://www.linkedin.com/in/nikolaos-orfanidis" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-gold underline-offset-4 transition-colors hover:text-gold">Nikolaos Orfanidis</a>
+            </p>
+          </div>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 font-semibold text-white transition-all hover:border-gold hover:bg-gold hover:text-navy">
+            Επιστροφή πάνω
+            <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </div>
     </footer>
