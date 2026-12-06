@@ -6,11 +6,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SEO_KEYWORDS, SEO_ROUTES, SITE_URL } from "../src/lib/seo.js";
+import { INSURANCE_PAGES } from "../src/lib/insurance/index.js";
+import { CLAIMS } from "../src/lib/insurance/claims.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
 const template = readFileSync(path.join(distDir, "index.html"), "utf8");
 
+// Ο H1 κάθε σελίδας ασφάλισης είναι ο ίδιος με αυτόν της σελίδας. Για τις υπόλοιπες διαδρομές χρησιμοποιείται ο τίτλος χωρίς την ονομασία του site.
+const H1_BY_ROUTE = Object.fromEntries([...INSURANCE_PAGES, CLAIMS].map((p) => [p.path, p.hero.h1]));
+const escapeText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function applyMeta(html, route, meta) {
@@ -46,7 +51,10 @@ for (const [route, meta] of Object.entries(SEO_ROUTES)) {
   }
   const dir = path.join(distDir, route.slice(1));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "index.html"), applyMeta(template, route, meta));
+  // Στατικό H1 για crawlers χωρίς JavaScript. Η React το αντικαθιστά με createRoot μόλις φορτώσει.
+  const h1 = escapeText(H1_BY_ROUTE[route] ?? meta.title.split(" |")[0]);
+  const page = applyMeta(template, route, meta).replace('<div id="root"></div>', `<div id="root"><h1>${h1}</h1></div>`);
+  writeFileSync(path.join(dir, "index.html"), page);
 }
 
 const written = Object.keys(SEO_ROUTES).length;

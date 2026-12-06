@@ -102,6 +102,11 @@ export default function HeroV2({ audience, setAudience }) {
                   <Link to={{ Αυτοκίνητο: "/car-insurance", Σπίτι: "/home-insurance", Υγεία: "/health-insurance", "Παιδικά νοσοκομειακά προγράμματα": "/child-health-insurance", Ζωή: "/life-insurance", Αποταμίευση: "/savings-plan", Ταξίδι: "/travel-insurance", Ατύχημα: "/personal-accident-insurance", Σκάφος: "/boat-insurance", Κατοικίδιο: "/pet-insurance", "Ασφάλιση αλλοδαπών": "/foreigners-insurance", "Ακίνητη Περιουσία": "/business-property-insurance", "Επαγγελματική Ευθύνη": "/professional-liability", "Αστική Ευθύνη": "/general-liability", "Ευθύνη Εργοδότη": "/employer-liability", Cyber: "/cyber-insurance", "Εταιρική Υγεία": "/corporate-health-insurance", "Επαγγελματικό Όχημα": "/commercial-vehicle-insurance" }[c] ?? "/contact"} className="block rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">{c}</Link>
                 </motion.div>
               ))}
+              {current.more && (
+                <motion.div variants={{ hide: { opacity: 0, y: 14, scale: 0.94 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } } }}>
+                  <Link to={current.path} className="group flex items-center gap-1.5 rounded-full border border-gold bg-gold/15 px-5 py-2.5 text-sm font-semibold text-gold-light backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-gold hover:text-navy">{current.more} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></Link>
+                </motion.div>
+              )}
             </motion.div>
           </AnimatePresence>
 
