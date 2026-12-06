@@ -26,8 +26,8 @@ export default function Team() {
                   <img
                     src={member.photo}
                     alt={`${member.name}, ${member.role}`}
-                    width={800}
-                    height={1000}
+                    width={668}
+                    height={835}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
