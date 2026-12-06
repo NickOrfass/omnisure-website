@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowRight, ArrowUp, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { CONTACT } from "@/lib/brand";
 import { upperNoTones } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <h3 className="text-sm font-semibold tracking-[0.18em] text-gold">{upperNoTones("Λίγα λόγια για εμάς")}</h3>
-            <p className="mt-4 text-sm leading-relaxed text-white/70 max-w-xs">Η Omnisure I.K.E. είναι ασφαλιστικό γραφείο που παρέχει εξατομικευμένες ασφαλιστικές λύσεις σε ιδιώτες, οικογένειες και επιχειρήσεις, με προσωπική συμβουλευτική και αφοσιωμένη υποστήριξη.</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/70 max-w-xs">Η Omnisure I.K.E. είναι ασφαλιστικό πρακτορείο που παρέχει εξατομικευμένες ασφαλιστικές λύσεις σε ιδιώτες, οικογένειες και επιχειρήσεις, με προσωπική συμβουλευτική και αφοσιωμένη υποστήριξη.</p>
           </div>
 
           <div>
@@ -21,12 +21,9 @@ export default function Footer() {
               <li><Link to="/health-insurance" className="transition-colors hover:text-gold">Υγείας</Link></li>
               <li><Link to="/life-insurance" className="transition-colors hover:text-gold">Ζωής</Link></li>
               <li><Link to="/travel-insurance" className="transition-colors hover:text-gold">Ταξιδιού</Link></li>
-              <li><Link to="/personal-accident-insurance" className="transition-colors hover:text-gold">Ατυχήματος</Link></li>
-              <li><Link to="/boat-insurance" className="transition-colors hover:text-gold">Σκάφους</Link></li>
-              <li><Link to="/pet-insurance" className="transition-colors hover:text-gold">Κατοικιδίου</Link></li>
-              <li><Link to="/foreigners-insurance" className="transition-colors hover:text-gold">Αλλοδαπών</Link></li>
               <li><Link to="/business-insurance" className="transition-colors hover:text-gold">Επιχειρήσεων</Link></li>
             </ul>
+            <Link to="/insurance-solutions" className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-light hover:decoration-gold-light">Δείτε όλες τις λύσεις <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
 
           <div>
@@ -49,7 +46,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-center text-sm text-white/60 sm:flex-row sm:text-left">
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <p>© 2026 Omnisure I.K.E. Με επιφύλαξη παντός δικαιώματος.</p>
             <p>

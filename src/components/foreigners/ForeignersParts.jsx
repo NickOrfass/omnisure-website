@@ -19,7 +19,7 @@ export function DiscussChecklist({ program }) {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-soft-lg">
       <div className="flex items-center justify-between gap-3 bg-navy px-5 py-3 text-white sm:px-7">
-        <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-gold"><Stamp className="h-4 w-4" strokeWidth={2} />{program.discussTitle.toUpperCase()}</span>
+        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold"><Stamp className="h-4 w-4" strokeWidth={2} />{program.discussTitle}</span>
         <span className="flex items-center gap-1.5" aria-label={done.length + " από " + total}>
           {program.discuss.map((d, i) => <span key={d.t} className={cn("h-2 w-2 rounded-full transition-colors duration-300", done.includes(i) ? "bg-gold" : "bg-white/25")} />)}
         </span>

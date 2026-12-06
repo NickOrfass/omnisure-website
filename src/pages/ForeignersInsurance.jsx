@@ -34,7 +34,7 @@ export default function ForeignersInsurance() {
             <h2 className="mt-5 text-3xl text-navy sm:text-4xl">{c.program.h2}</h2>
             <p className="mt-4 text-steel">{c.program.p}</p>
             <div className="mt-7 lg:flex-1">
-              <p className="text-xs font-semibold tracking-[0.14em] text-gold-dark">{c.program.purposesTitle.toUpperCase()}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">{c.program.purposesTitle}</p>
               <ul className="mt-3 space-y-2.5">
                 {c.program.purposes.map((p, i) => {
                   const Icon = iconFor(p.icon);

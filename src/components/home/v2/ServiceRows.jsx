@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, ArrowRight, ArrowUpRight, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpRight, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Baby, Coins, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -9,14 +9,19 @@ import { cn } from "@/lib/utils";
 import { AUDIENCES, PHOTOS } from "./audience";
 import { insurancePath } from "@/lib/insurance";
 
-const ICONS = { Activity, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users };
+const ICONS = { Activity, Briefcase, Building2, Car, Home, HeartPulse, Plane, Sailboat, PawPrint, Baby, Coins, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users };
 
 export default function ServiceRows({ audience }) {
   const { services, path, label } = AUDIENCES[audience];
-  const [active, setActive] = useState(0);
-  const activeIndex = Math.min(active, services.length - 1);
+  // hovered: η επιλογή που είναι πάνω της ο δείκτης (τονίζεται μόνο τότε). shown: τι δείχνει η κάρτα προεπισκόπησης, μένει στην τελευταία επιλογή.
+  const [hovered, setHovered] = useState(null);
+  const [shown, setShown] = useState(0);
+  const activeIndex = Math.min(shown, services.length - 1);
   const current = services[activeIndex];
   const CurrentIcon = ICONS[current.icon] ?? ShieldCheck;
+  // Σε περιττό πλήθος, η τελευταία επιλογή απλώνεται σε όλο το πλάτος της γραμμής της.
+  const odd = services.length % 2 === 1;
+  const rows = Math.floor(services.length / 2);
 
   return (
     <section className="bg-canvas py-14 lg:py-20">
@@ -35,29 +40,31 @@ export default function ServiceRows({ audience }) {
         </Reveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <ul className="space-y-3 lg:col-span-7">
+          <ul className="grid gap-3 lg:col-span-8 lg:grid-flow-col lg:grid-cols-2 lg:[grid-template-rows:repeat(var(--rows),minmax(0,1fr))]" style={{ "--rows": odd ? rows + 1 : rows }}>
             {services.map((s, i) => {
               const Icon = ICONS[s.icon] ?? ShieldCheck;
-              const on = activeIndex === i;
+              const on = hovered === i;
               return (
-                <li key={s.slug}>
+                <li key={s.slug} className={odd && i === services.length - 1 ? "lg:[grid-column:1/-1] lg:[grid-row:var(--rows)]" : undefined}>
                   <Link
                     to={insurancePath(s.slug, path)}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
+                    onMouseEnter={() => { setHovered(i); setShown(i); }}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => { setHovered(i); setShown(i); }}
+                    onBlur={() => setHovered(null)}
                     className={cn(
-                      "group flex items-center gap-4 rounded-2xl border px-4 py-3.5 transition-all duration-300 sm:gap-5 sm:px-5",
-                      on ? "border-navy bg-navy text-white shadow-soft-lg lg:translate-x-1.5" : "border-border bg-white text-navy hover:border-navy/30"
+                      "group flex h-full items-center gap-4 rounded-2xl border px-4 py-3.5 transition-all duration-300 sm:px-5",
+                      on ? "border-navy bg-navy text-white shadow-soft-lg" : "border-border bg-white text-navy hover:border-navy/30"
                     )}
                   >
                     <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors", on ? "bg-gold text-navy" : "bg-gold-light text-navy")}>
                       <Icon className="h-6 w-6" strokeWidth={1.75} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-heading text-xl sm:text-2xl">{s.title}</span>
+                      <span className="block font-heading text-xl leading-snug">{s.title}</span>
                       <span className={cn("mt-0.5 block text-sm lg:hidden", on ? "text-white/75" : "text-steel")}>{s.desc}</span>
                     </span>
-                    <span className={cn("hidden text-xs font-semibold tracking-widest sm:block", on ? "text-gold" : "text-navy/30")}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={cn("hidden text-xs font-semibold tracking-widest sm:block lg:hidden", on ? "text-gold" : "text-navy/30")}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all", on ? "border-gold bg-gold text-navy" : "border-navy/15 text-navy/40")}>
                       <ArrowRight className="h-4 w-4" />
                     </span>
@@ -67,7 +74,7 @@ export default function ServiceRows({ audience }) {
             })}
           </ul>
 
-          <div className="hidden lg:col-span-5 lg:block">
+          <div className="hidden lg:col-span-4 lg:block">
             <div className="relative h-full overflow-hidden rounded-[28px] bg-navy text-white shadow-soft-lg">
               <Image src={PHOTOS[2]} alt="Ασφαλιστικό πρακτορείο Ελευσίνα Omnisure – ασφάλειες επιχειρήσεων, σύγχρονο εταιρικό κτίριο" className="absolute inset-0 h-full w-full opacity-25" fittingType="fill" />
               <div className="absolute inset-0 bg-navy/80" />

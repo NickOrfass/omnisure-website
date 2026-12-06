@@ -29,6 +29,8 @@ const CommercialVehicleInsurance = lazy(() => import('@/pages/CommercialVehicleI
 const TravelInsurance = lazy(() => import('@/pages/TravelInsurance'));
 const PetInsurance = lazy(() => import('@/pages/PetInsurance'));
 const ForeignersInsurance = lazy(() => import('@/pages/ForeignersInsurance'));
+const SavingsPlan = lazy(() => import('@/pages/SavingsPlan'));
+const ChildHealthInsurance = lazy(() => import('@/pages/ChildHealthInsurance'));
 // Add page imports here
 
 function App() {
@@ -52,6 +54,8 @@ function App() {
             <Route path="/boat-insurance" element={<BoatInsurance />} />
             <Route path="/pet-insurance" element={<PetInsurance />} />
             <Route path="/foreigners-insurance" element={<ForeignersInsurance />} />
+            <Route path="/savings-plan" element={<SavingsPlan />} />
+            <Route path="/child-health-insurance" element={<ChildHealthInsurance />} />
             <Route path="/business-property-insurance" element={<BusinessPropertyInsurance />} />
             <Route path="/professional-liability" element={<ProfessionalLiabilityInsurance />} />
             <Route path="/general-liability" element={<GeneralLiabilityInsurance />} />

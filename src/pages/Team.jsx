@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Activity, ArrowRight, Briefcase, Building2, Car, Check, HeartPulse, Home, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
+import { Activity, ArrowRight, Briefcase, Building2, Car, Check, HeartPulse, Home, Plane, Sailboat, PawPrint, Baby, Coins, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
 import PhotoCarousel from "@/components/PhotoCarousel";
@@ -11,7 +11,7 @@ import { insurancePath } from "@/lib/insurance";
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const ICONS = { Activity, Briefcase, Building2, Car, HeartPulse, Home, Plane, Sailboat, PawPrint, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users };
+const ICONS = { Activity, Briefcase, Building2, Car, HeartPulse, Home, Plane, Sailboat, PawPrint, Baby, Coins, Globe, Scale, ShieldAlert, ShieldCheck, Truck, Users };
 
 const GROUPS = {
   personal: { label: "Ιδιώτες και οικογένειες", short: "Ιδιώτες", items: PERSONAL_INSURANCE, to: "/individual-insurance" },

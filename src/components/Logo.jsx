@@ -1,23 +1,20 @@
 import { LOGO_URL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
-export default function Logo({ className, variant = "light", withTagline = true }) {
+// Το «O» είναι το σήμα με τη ζώνη ασφαλείας· το υπόλοιπο όνομα είναι κείμενο, με τη λεζάντα από κάτω δεξιά.
+export default function Logo({ className, variant = "light" }) {
+  const dark = variant !== "light";
   return (
-    <div className={cn("flex items-center gap-1.5", className)}>
-      <img
-        src={LOGO_URL}
-        width={160}
-        height={160}
-        alt="Omnisure I.K.E. – Ασφαλιστικό Πρακτορείο Ελευσίνα"
-        className={cn(
-          "h-auto w-auto object-contain",
-          variant === "light" ? "rounded-lg" : "rounded-lg bg-white/95 p-1.5"
-        )}
-        style={{ height: "clamp(3.75rem, 8vw, 5.5rem)" }}
-      />
-      <span className="text-3xl leading-none tracking-tight sm:text-4xl">
-        <span className={cn("font-logo font-semibold", variant === "light" ? "text-navy" : "text-white")}>Omni</span>
-        <span className={cn("font-logo italic font-bold", variant === "light" ? "text-gold" : "text-gold-light")}>sure</span>
+    <div role="img" aria-label="Omnisure I.K.E. Insurance Agency – Ασφαλιστικό Πρακτορείο Ελευσίνα" className={cn("inline-flex flex-col items-start", className)}>
+      <span aria-hidden="true" className="flex items-end text-4xl leading-none sm:text-5xl">
+        <img src={LOGO_URL} width={338} height={300} alt="" className="mr-[0.04em] w-auto object-contain" style={{ height: "0.98em", marginBottom: "-0.02em" }} />
+        <span className="font-logo font-semibold tracking-tight">
+          <span className={dark ? "text-white" : "text-navy"}>mni</span>
+          <span className={cn("italic font-bold", dark ? "text-gold-light" : "text-gold")}>sure</span>
+        </span>
+      </span>
+      <span aria-hidden="true" className={cn("mt-1 self-end text-[0.6rem] font-semibold uppercase leading-none tracking-[0.34em] sm:text-[0.7rem]", dark ? "text-white/85" : "text-navy/80")}>
+        Insurance Agency
       </span>
     </div>
   );
