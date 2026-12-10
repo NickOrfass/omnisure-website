@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { INSURANCE_DISCLAIMER } from "@/lib/insurance";
+import MiniQuoteForm from "@/components/insurance/MiniQuoteForm";
 
 // Κοινό τέλος για όλες τις σελίδες ασφάλισης: αριστερά ο τίτλος με τα βήματα σε συμπαγείς γραμμές, δεξιά η πρόσκληση για
 // προσφορά. Κάθε σελίδα περνά τα δικά της βήματα (steps) και κείμενο πρόσκλησης (cta). Η προαιρετική σημείωση (note) μπαίνει από κάτω.
@@ -11,7 +11,7 @@ export function OfferPanel({ steps, cta }) {
   return (
     <div className="relative overflow-hidden rounded-[2rem] bg-navy text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/15 blur-[70px]" />
-      <div className="relative grid lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="relative grid lg:grid-cols-[1.15fr_0.85fr]">
         <div className="p-6 sm:p-10">
           <p className="text-xs font-semibold tracking-[0.2em] text-gold">{(steps.label || "Πώς ζητάτε προσφορά").toUpperCase()}</p>
           <h2 className="mt-3 text-3xl sm:text-4xl">{steps.h2}</h2>
@@ -28,10 +28,10 @@ export function OfferPanel({ steps, cta }) {
             ))}
           </ol>
         </div>
-        <div className="flex flex-col justify-center bg-gold p-6 text-navy sm:p-10">
+        <div className="flex flex-col justify-center bg-gold p-6 text-navy sm:p-8">
           <h3 className="font-heading text-2xl leading-snug sm:text-3xl">{cta.h2}</h3>
-          <p className="mt-3 text-navy/80">{cta.p}</p>
-          <Link to="/contact" className="group mt-6 inline-flex items-center justify-center gap-2 self-start rounded-full bg-navy px-7 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-dark">{cta.button || "Ζητήστε δωρεάν προσφορά"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+          <p className="mt-2 text-sm text-navy">{cta.p}</p>
+          <MiniQuoteForm button={cta.button || "Ζητήστε δωρεάν προσφορά"} />
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export default function Logo({ className, variant = "light" }) {
   const dark = variant !== "light";
   return (
-    <div role="img" aria-label="Omnisure I.K.E. Insurance Agency – Ασφαλιστικό Πρακτορείο Ελευσίνα" className={cn("inline-flex flex-col items-start", className)}>
+    <div role="img" aria-label="Omnisure Insurance Agency – Ασφαλιστικό Πρακτορείο Ελευσίνα" className={cn("inline-flex flex-col items-start", className)}>
       <span aria-hidden="true" className="flex items-end text-4xl leading-none sm:text-5xl">
         <img src={LOGO_URL} width={153} height={130} alt="" className="mr-[0.04em] w-auto object-contain" style={{ height: "0.98em", marginBottom: "-0.02em" }} />
         <span className="font-logo font-semibold tracking-tight">

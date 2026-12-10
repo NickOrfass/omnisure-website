@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <h3 className="text-sm font-semibold tracking-[0.18em] text-gold">{upperNoTones("Λίγα λόγια για εμάς")}</h3>
-            <p className="mt-4 text-sm leading-relaxed text-white/70 max-w-xs">Η Omnisure I.K.E. είναι ασφαλιστικό πρακτορείο που παρέχει εξατομικευμένες ασφαλιστικές λύσεις σε ιδιώτες, οικογένειες και επιχειρήσεις, με προσωπική συμβουλευτική και αφοσιωμένη υποστήριξη.</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/70 max-w-xs">Η Omnisure είναι ασφαλιστικό πρακτορείο που παρέχει εξατομικευμένες ασφαλιστικές λύσεις σε ιδιώτες, οικογένειες και επιχειρήσεις, με προσωπική συμβουλευτική και αφοσιωμένη υποστήριξη.</p>
           </div>
 
           <div>
@@ -48,7 +48,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <p>© 2026 Omnisure I.K.E. Με επιφύλαξη παντός δικαιώματος.</p>
+            <p>© 2026 Omnisure. Με επιφύλαξη παντός δικαιώματος.</p>
             <p>
               Designed by{" "}
               <a href="https://www.linkedin.com/in/nikolaos-orfanidis" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-gold underline-offset-4 transition-colors hover:text-gold">Nikolaos Orfanidis</a>

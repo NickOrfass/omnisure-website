@@ -17,7 +17,7 @@ export function buildJsonLd(cfg) {
         provider: {
           "@type": "InsuranceAgency",
           "@id": `${SITE_URL}/`,
-          name: "Omnisure I.K.E.",
+          name: "Omnisure",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Κουγιουμτζόγλου 64",

@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { CONTACT_REASONS } from "@/lib/brand";
+import { sendQuote } from "@/lib/send-quote";
 
 const schema = z.object({
   firstName: z.string().min(1, "Το όνομα είναι υποχρεωτικό"),
@@ -30,7 +31,7 @@ export default function QuoteForm({ compact = false }) {
   });
 
   const onSubmit = async (data) => {
-    await new Promise((r) => setTimeout(r, 900));
+    await sendQuote(data);
     setSubmitted(true);
   };
 

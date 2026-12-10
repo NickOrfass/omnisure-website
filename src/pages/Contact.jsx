@@ -15,7 +15,7 @@ export default function Contact() {
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <SectionLabel>Στοιχεία Επικοινωνίας</SectionLabel>
-              <h2 className="mt-5 text-3xl text-navy sm:text-4xl">Omnisure I.K.E.</h2>
+              <h2 className="mt-5 text-3xl text-navy sm:text-4xl">Omnisure</h2>
               <p className="mt-2 text-steel">Ασφαλιστικό Γραφείο</p>
 
               <div className="mt-8 space-y-5">
