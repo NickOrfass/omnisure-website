@@ -7,11 +7,11 @@ import { CLAIMS } from "./insurance/claims.js";
 
 export const SITE_URL = "https://omnisure.gr";
 
-const SUFFIX = "Omnisure, Ασφαλιστικό Πρακτορείο";
+const SUFFIX = "Omnisure, Insurance Agency";
 
 export const SEO_ROUTES = {
   "/": {
-    title: "Omnisure | Ασφαλιστικό Πρακτορείο",
+    title: "Omnisure | Insurance Agency",
     description: "Omnisure, Ασφαλιστικό Γραφείο στην Ελευσίνα με εξατομικευμένες λύσεις για ιδιώτες και επιχειρήσεις: αυτοκίνητο, σπίτι, υγεία, ζωή και επιχειρήσεις.",
   },
   "/team": {
@@ -19,21 +19,21 @@ export const SEO_ROUTES = {
     description: "Η ομάδα του Ασφαλιστικού Γραφείου Omnisure στην Ελευσίνα: συνεργάτες που σας συμβουλεύουν προσωπικά.",
   },
   "/insurance-solutions": {
-    title: "Ασφαλιστικές Λύσεις | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφαλιστικές Λύσεις | Omnisure, Insurance Agency",
     description: "Ασφαλιστικές λύσεις από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα: αυτοκίνητο, σπίτι, υγεία, ζωή, ταξίδι και επιχειρήσεις.",
   },
   "/individual-insurance": {
-    title: "Ασφάλειες Ιδιωτών | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλειες Ιδιωτών | Omnisure, Insurance Agency",
     description: "Εξατομικευμένες ασφαλίσεις για ιδιώτες και οικογένειες από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα.",
   },
   ...insuranceSeoRoutes(),
   "/business-insurance": {
-    title: "Ασφάλειες Επιχειρήσεων | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλειες Επιχειρήσεων | Omnisure, Insurance Agency",
     description: "Προσαρμοσμένες ασφαλιστικές λύσεις για επιχειρήσεις και επαγγελματίες από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα.",
   },
   "/claims-support": { title: CLAIMS.seo.title, description: CLAIMS.seo.description, jsonLd: buildJsonLd(CLAIMS) },
   "/contact": {
-    title: "Επικοινωνία | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Επικοινωνία | Omnisure, Insurance Agency",
     description: "Ζητήστε προσφορά από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα: τηλέφωνο, email και φόρμα επικοινωνίας.",
   },
 };

@@ -4,7 +4,7 @@ export const PROFESSIONAL_LIABILITY = {
   path: "/professional-liability",
   breadcrumb: "Επαγγελματική Ευθύνη",
   seo: {
-    title: "Ασφάλιση Επαγγελματικής Ευθύνης | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλιση Επαγγελματικής Ευθύνης | Omnisure, Insurance Agency",
     description:
       "Ασφάλιση επαγγελματικής ευθύνης για λάθη και παραλείψεις στην εργασία σας. Συγκρίνετε επιλογές με την Omnisure και ζητήστε δωρεάν εξατομικευμένη προσφορά.",
   },

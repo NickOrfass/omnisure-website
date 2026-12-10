@@ -4,7 +4,7 @@ export const HEALTH = {
   path: "/health-insurance",
   breadcrumb: "Νοσοκομειακή Περίθαλψη",
   seo: {
-    title: "Νοσοκομειακή Περίθαλψη | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Νοσοκομειακή Περίθαλψη | Omnisure, Insurance Agency",
     description:
       "Νοσοκομειακή περίθαλψη με σύγκριση προγραμμάτων και προσωπική καθοδήγηση από την Omnisure στην Ελευσίνα. Δείτε τις επιλογές σας και ζητήστε προσφορά.",
   },

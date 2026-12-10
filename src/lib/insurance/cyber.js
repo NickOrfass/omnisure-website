@@ -4,7 +4,7 @@ export const CYBER = {
   path: "/cyber-insurance",
   breadcrumb: "Cyber Ασφάλιση",
   seo: {
-    title: "Cyber Ασφάλιση για Επιχειρήσεις | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Cyber Ασφάλιση για Επιχειρήσεις | Omnisure, Insurance Agency",
     description:
       "Cyber ασφάλιση για την επιχείρησή σας, με σύγκριση καλύψεων και προσωπική καθοδήγηση από την Omnisure στην Ελευσίνα. Ζητήστε δωρεάν προσφορά σήμερα.",
   },

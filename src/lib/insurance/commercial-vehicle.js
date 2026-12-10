@@ -4,7 +4,7 @@ export const COMMERCIAL_VEHICLE = {
   path: "/commercial-vehicle-insurance",
   breadcrumb: "Ασφάλεια Επαγγελματικού Οχήματος",
   seo: {
-    title: "Ασφάλεια Επαγγελματικού Οχήματος | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλεια Επαγγελματικού Οχήματος | Omnisure, Insurance Agency",
     description:
       "Ασφάλεια επαγγελματικού οχήματος για τις ανάγκες της δουλειάς σας. Συγκρίνετε καλύψεις με την Omnisure στην Ελευσίνα και ζητήστε δωρεάν προσφορά.",
   },

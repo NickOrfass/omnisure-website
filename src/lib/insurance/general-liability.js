@@ -4,7 +4,7 @@ export const GENERAL_LIABILITY = {
   path: "/general-liability",
   breadcrumb: "Αστική Ευθύνη",
   seo: {
-    title: "Ασφάλιση Αστικής Ευθύνης Επιχειρήσεων | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλιση Αστικής Ευθύνης Επιχειρήσεων | Omnisure, Insurance Agency",
     description:
       "Ασφάλιση αστικής ευθύνης για ζημιές σε τρίτους από τη λειτουργία της επιχείρησής σας. Συγκρίνετε επιλογές με την Omnisure και ζητήστε δωρεάν προσφορά.",
   },

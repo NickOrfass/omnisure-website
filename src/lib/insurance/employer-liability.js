@@ -4,7 +4,7 @@ export const EMPLOYER_LIABILITY = {
   path: "/employer-liability",
   breadcrumb: "Ευθύνη Εργοδότη",
   seo: {
-    title: "Ευθύνη Εργοδότη για Επιχειρήσεις | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ευθύνη Εργοδότη για Επιχειρήσεις | Omnisure, Insurance Agency",
     description:
       "Ευθύνη εργοδότη για την επιχείρησή σας. Συγκρίνετε καλύψεις και όρους από πολλές ασφαλιστικές με την Omnisure στην Ελευσίνα. Ζητήστε δωρεάν προσφορά.",
   },

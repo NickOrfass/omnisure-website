@@ -4,7 +4,7 @@ export const BOAT = {
   path: "/boat-insurance",
   breadcrumb: "Ασφάλεια Σκάφους & Yacht",
   seo: {
-    title: "Ασφάλεια Σκάφους & Yacht | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ασφάλεια Σκάφους & Yacht | Omnisure, Insurance Agency",
     description:
       "Ασφάλεια σκάφους και yacht με την Omnisure στην Ελευσίνα. Συγκρίνετε καλύψεις αστικής ευθύνης και ζημιών για το σκάφος σας. Ζητήστε προσωπική προσφορά.",
   },

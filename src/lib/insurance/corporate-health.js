@@ -4,7 +4,7 @@ export const CORPORATE_HEALTH = {
   path: "/corporate-health-insurance",
   breadcrumb: "Εταιρική Υγεία",
   seo: {
-    title: "Ομαδική Ασφάλιση Υγείας για Επιχειρήσεις | Omnisure, Ασφαλιστικό Πρακτορείο",
+    title: "Ομαδική Ασφάλιση Υγείας για Επιχειρήσεις | Omnisure, Insurance Agency",
     description:
       "Ομαδική ασφάλιση υγείας για τους εργαζομένους σας. Συγκρίνετε καλύψεις με την Omnisure στην Ελευσίνα και ζητήστε δωρεάν προσφορά για την επιχείρησή σας.",
   },
