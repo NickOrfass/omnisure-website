@@ -13,7 +13,7 @@ const TOPICS = [
 const ALL_TOPICS = [...PERSONAL_INSURANCE, ...BUSINESS_INSURANCE];
 
 // Σύντομη φόρμα μέσα στο πάνελ προσφοράς: λίγα πεδία, ενώ το θέμα προεπιλέγεται από τη σελίδα και ο χρήστης μπορεί να το αλλάξει.
-export default function MiniQuoteForm({ button }) {
+export default function MiniQuoteForm({ button, claim = false }) {
   const { pathname } = useLocation();
   const [status, setStatus] = useState("idle");
   const current = ALL_TOPICS.find((t) => "/" + t.slug === pathname.replace(/\/$/, ""))?.title ?? "";
@@ -23,7 +23,7 @@ export default function MiniQuoteForm({ button }) {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setStatus("sending");
     try {
-      await sendQuote({ ...data, page: pathname, subject: "Αίτημα προσφοράς: " + data.topic });
+      await sendQuote({ ...data, page: pathname, subject: (claim ? "Αίτημα αποζημίωσης: " : "Αίτημα προσφοράς: ") + data.topic });
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -41,8 +41,8 @@ export default function MiniQuoteForm({ button }) {
 
   return (
     <form onSubmit={onSubmit} className="mt-5 space-y-2.5">
-      <select key={pathname} name="topic" required defaultValue={current} aria-label="Θέμα" className={field}>
-        <option value="" disabled>Θέμα</option>
+      <select key={pathname} name="topic" required defaultValue={current} aria-label={claim ? "Είδος ασφάλισης" : "Θέμα"} className={field}>
+        <option value="" disabled>{claim ? "Είδος ασφάλισης" : "Θέμα"}</option>
         {TOPICS.map((g) => (
           <optgroup key={g.label} label={g.label}>
             {g.items.map((t) => <option key={t.slug} value={t.title}>{t.title}</option>)}
@@ -53,6 +53,7 @@ export default function MiniQuoteForm({ button }) {
       <input name="name" required autoComplete="name" aria-label="Ονοματεπώνυμο" placeholder="Ονοματεπώνυμο" className={field} />
       <input name="phone" type="tel" required minLength={6} autoComplete="tel" aria-label="Τηλέφωνο" placeholder="Τηλέφωνο" className={field} />
       <input name="email" type="email" autoComplete="email" aria-label="Email (προαιρετικό)" placeholder="Email (προαιρετικό)" className={field} />
+      {claim && <textarea name="message" rows={3} aria-label="Τι συνέβη; (προαιρετικό)" placeholder="Τι συνέβη; (προαιρετικό)" className={field + " h-auto py-3"} />}
       <label className="flex items-start gap-2.5 pt-1 text-xs text-navy">
         <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#13395e]" />
         <span>Συναινώ να επικοινωνήσετε μαζί μου σχετικά με το αίτημά μου.</span>

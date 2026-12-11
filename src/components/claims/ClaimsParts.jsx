@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Scale } from "lucide-react";
+import { Check, Scale } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { iconFor } from "@/components/insurance/icons";
+import MiniQuoteForm from "@/components/insurance/MiniQuoteForm";
 import { cn } from "@/lib/utils";
 
 export function Head({ label, h2, sub, center = false, light = false }) {
@@ -52,13 +52,13 @@ export function SupportBlock({ support }) {
 export function FirstSteps({ first }) {
   return (
     <div className="relative">
-      <ol className="grid gap-5 lg:grid-cols-3">
+      <ol className="grid gap-5 lg:grid-cols-3 lg:gap-y-0">
         {first.steps.map((s, i) => {
           const Icon = iconFor(s.icon);
           return (
-            <motion.li key={s.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.14 }} className="relative flex flex-col">
+            <motion.li key={s.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.14 }} className="relative flex flex-col lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
               <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-navy text-gold shadow-lg"><Icon className="h-6 w-6" strokeWidth={1.8} /></span>
-              <div className="-mt-7 flex flex-1 flex-col rounded-3xl border border-border bg-white p-6 pt-10 shadow-soft">
+              <div className="-mt-7 flex flex-1 flex-col rounded-3xl border border-border bg-white p-6 pt-10 shadow-soft lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
                 <p className="text-xs font-bold tracking-[0.14em] text-gold-dark">ΒΗΜΑ {i + 1}</p>
                 <p className="mt-1 font-heading text-xl leading-snug text-navy">{s.title}</p>
                 {s.paras.map((p, k) => <p key={k} className={cn("mt-3 text-sm leading-relaxed", k === 0 ? "text-steel" : "rounded-xl bg-gold-light p-3 font-medium text-navy")}>{p}</p>)}
@@ -219,7 +219,7 @@ export function ContactPanel({ contact }) {
         <div className="flex flex-col justify-center bg-gold p-6 text-navy sm:p-10">
           <h3 className="font-heading text-2xl leading-snug sm:text-3xl">{contact.h3}</h3>
           <p className="mt-2 text-navy/80">{contact.p3}</p>
-          <Link to="/contact" className="group mt-6 inline-flex items-center justify-center gap-2 self-start rounded-full bg-navy px-7 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-dark">{contact.button} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+          <MiniQuoteForm claim button={contact.button} />
         </div>
       </div>
     </div>
