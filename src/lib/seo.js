@@ -12,29 +12,29 @@ const SUFFIX = "Omnisure, Insurance Agency";
 export const SEO_ROUTES = {
   "/": {
     title: "Omnisure | Insurance Agency",
-    description: "Omnisure, Ασφαλιστικό Γραφείο στην Ελευσίνα με εξατομικευμένες λύσεις για ιδιώτες και επιχειρήσεις: αυτοκίνητο, σπίτι, υγεία, ζωή και επιχειρήσεις.",
+    description: "Omnisure, Ασφαλιστικό Πρακτορείο στην Ελευσίνα με εξατομικευμένες λύσεις για ιδιώτες και επιχειρήσεις: αυτοκίνητο, σπίτι, υγεία, ζωή και ταξίδι.",
   },
   "/team": {
     title: `Η Ομάδα Μας | ${SUFFIX}`,
-    description: "Η ομάδα του Ασφαλιστικού Γραφείου Omnisure στην Ελευσίνα: συνεργάτες που σας συμβουλεύουν προσωπικά.",
+    description: "Η ομάδα του Ασφαλιστικού Πρακτορείου Omnisure στην Ελευσίνα: συνεργάτες που σας συμβουλεύουν προσωπικά.",
   },
   "/insurance-solutions": {
     title: "Ασφαλιστικές Λύσεις | Omnisure, Insurance Agency",
-    description: "Ασφαλιστικές λύσεις από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα: αυτοκίνητο, σπίτι, υγεία, ζωή, ταξίδι και επιχειρήσεις.",
+    description: "Ασφαλιστικές λύσεις από το Ασφαλιστικό Πρακτορείο Omnisure στην Ελευσίνα: αυτοκίνητο, σπίτι, υγεία, ζωή, ταξίδι και επιχειρήσεις.",
   },
   "/individual-insurance": {
     title: "Ασφάλειες Ιδιωτών | Omnisure, Insurance Agency",
-    description: "Εξατομικευμένες ασφαλίσεις για ιδιώτες και οικογένειες από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα.",
+    description: "Εξατομικευμένες ασφαλίσεις για ιδιώτες και οικογένειες από το Ασφαλιστικό Πρακτορείο Omnisure στην Ελευσίνα.",
   },
   ...insuranceSeoRoutes(),
   "/business-insurance": {
     title: "Ασφάλειες Επιχειρήσεων | Omnisure, Insurance Agency",
-    description: "Προσαρμοσμένες ασφαλιστικές λύσεις για επιχειρήσεις και επαγγελματίες από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα.",
+    description: "Προσαρμοσμένες ασφαλιστικές λύσεις για επιχειρήσεις και επαγγελματίες από το Ασφαλιστικό Πρακτορείο Omnisure στην Ελευσίνα.",
   },
   "/claims-support": { title: CLAIMS.seo.title, description: CLAIMS.seo.description, jsonLd: buildJsonLd(CLAIMS) },
   "/contact": {
     title: "Επικοινωνία | Omnisure, Insurance Agency",
-    description: "Ζητήστε προσφορά από το Ασφαλιστικό Γραφείο Omnisure στην Ελευσίνα: τηλέφωνο, email και φόρμα επικοινωνίας.",
+    description: "Ζητήστε προσφορά από το Ασφαλιστικό Πρακτορείο Omnisure στην Ελευσίνα: τηλέφωνο, email και φόρμα επικοινωνίας.",
   },
 };
 

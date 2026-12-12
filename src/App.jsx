@@ -33,10 +33,9 @@ const SavingsPlan = lazy(() => import('@/pages/SavingsPlan'));
 const ChildHealthInsurance = lazy(() => import('@/pages/ChildHealthInsurance'));
 // Add page imports here
 
-function App() {
+// Οι διαδρομές είναι ξεχωριστά από τον router, για να τις αποδίδει και το build (src/entry-server.jsx).
+export function AppRoutes() {
   return (
-    <Router>
-      <ScrollToTop />
       <Suspense fallback={null}>
         <Routes>
           <Route element={<Layout />}>
@@ -70,6 +69,14 @@ function App() {
           </Route>
         </Routes>
       </Suspense>
+  )
+}
+
+function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      <AppRoutes />
     </Router>
   )
 }

@@ -1,0 +1,11 @@
+// Ρυθμίσεις του Cloudflare Worker: ανεβαίνει ο φάκελος dist. Οι άγνωστες διευθύνσεις παίρνουν το 404.html με κωδικό 404
+// και οι σελίδες ανοίγουν χωρίς τελική κάθετο.
+{
+  "name": "omnisure-website",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -19,6 +19,7 @@ export default function Seo() {
     const url = `${SITE_URL}${path}`;
 
     if (!route) {
+      document.title = "Η σελίδα δεν βρέθηκε | Omnisure, Insurance Agency";
       setMeta('meta[name="robots"]', "content", "noindex, nofollow");
       return;
     }
