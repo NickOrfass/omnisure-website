@@ -56,12 +56,13 @@ for (const [route, meta] of Object.entries(SEO_ROUTES)) {
     writeFileSync(path.join(distDir, "index.html"), home);
     continue;
   }
-  const dir = path.join(distDir, route.slice(1));
-  mkdirSync(dir, { recursive: true });
   // Στατικό H1 για crawlers χωρίς JavaScript. Η React το αντικαθιστά με createRoot μόλις φορτώσει.
   const h1 = escapeText(H1_BY_ROUTE[route] ?? meta.title.split(" |")[0]);
   const page = applyMeta(template, route, meta).replace('<div id="root"></div>', `<div id="root"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">${h1}</h1></div>`);
-  writeFileSync(path.join(dir, "index.html"), page);
+  // Αρχείο <διαδρομή>.html (όχι φάκελος), ώστε ο server να το δίνει στη διεύθυνση χωρίς τελική κάθετο, όπως στο canonical και το sitemap.
+  const file = path.join(distDir, route.slice(1) + ".html");
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, page);
 }
 
 const written = Object.keys(SEO_ROUTES).length;

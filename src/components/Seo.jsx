@@ -13,8 +13,10 @@ export default function Seo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const route = SEO_ROUTES[pathname];
-    const url = `${SITE_URL}${pathname}`;
+    // Η τελική κάθετος (π.χ. /car-insurance/) δεν αλλάζει σελίδα· χωρίς αυτό η σελίδα έπαιρνε noindex σαν 404.
+    const path = pathname.replace(/\/+$/, "") || "/";
+    const route = SEO_ROUTES[path];
+    const url = `${SITE_URL}${path}`;
 
     if (!route) {
       setMeta('meta[name="robots"]', "content", "noindex, nofollow");
