@@ -64,7 +64,8 @@ function toPlain(html) {
     before = out;
     out = out.replace(/<([a-z][a-z0-9]*)(?: href="[^"]*")?>\s*<\/\1>/g, "");
   }
-  return out.trim();
+  // Το «O» του logo είναι εικόνα· στο απλό κείμενο γράφεται ολόκληρο το όνομα.
+  return out.replace(/\bmni sure\b/g, "Omnisure").trim();
 }
 
 // Όσες απαντήσεις FAQ είναι κλειστές (δεν αποδίδονται) προστίθενται από τα δεδομένα της σελίδας.

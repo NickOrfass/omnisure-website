@@ -11,7 +11,8 @@ const STATS = [
 ];
 
 export function Counter({ value, suffix }) {
-  const [n, setN] = useState(0);
+  // Στο build (χωρίς window) γράφεται ο τελικός αριθμός, όχι το 0 από όπου ξεκινά το animation.
+  const [n, setN] = useState(() => (typeof window === "undefined" ? value : 0));
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
