@@ -154,6 +154,16 @@ export default function Header() {
         </div>
       </div>
 
+    {/* Small screens: quote button stuck to the top once the page is scrolled */}
+    {location.pathname !== "/contact" && (
+      <div className={cn("fixed inset-x-0 top-0 z-40 border-b border-border bg-white/95 px-4 py-2.5 shadow-soft backdrop-blur-md transition-all duration-300 lg:hidden", scrollY <= 500 && "invisible -translate-y-full")}>
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3">
+          <Link to="/" aria-label="Omnisure αρχική" className="shrink-0"><Logo className="[&>span:first-child]:text-3xl [&>span:last-child]:text-[0.5rem] max-[359px]:[&>span:first-child]:text-2xl max-[359px]:[&>span:last-child]:text-[0.4rem]" /></Link>
+          <Link to="/contact" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-navy max-[359px]:px-3 max-[359px]:text-[0.8rem]">Ζητήστε Προσφορά <ArrowRight className="h-4 w-4 max-[359px]:hidden" /></Link>
+        </div>
+      </div>
+    )}
+
     <AnimatePresence>
       {mobileOpen && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] bg-canvas lg:hidden">
